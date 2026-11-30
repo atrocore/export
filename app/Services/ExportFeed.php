@@ -260,7 +260,8 @@ class ExportFeed extends Base
 
     /**
      * Adds columns of virtual fields - values a module gives a record on request, described in
-     * scopes.<entity>.exportVirtualFields - the same way as columns of fields.
+     * scopes.<entity>.exportVirtualFields - and of fields of the subtypes, named "<Subtype>_<field>", the same way as
+     * columns of fields.
      */
     public function addVirtualFields(string $entityName, string $id, array $fields): bool
     {
@@ -282,7 +283,7 @@ class ExportFeed extends Base
 
         $notFound = [];
         foreach ($fields as $field) {
-            if (!isset($virtualFields[$field])) {
+            if (!isset($virtualFields[$field]) && $this->getSubtypeFieldDefs($feedEntity, (string)$field) === null) {
                 $notFound[] = $field;
             }
         }
@@ -302,6 +303,15 @@ class ExportFeed extends Base
         }
 
         return true;
+    }
+
+    /**
+     * The defs of a field of a subtype exported on its supertype under the name "<Subtype>_<field>", null for any other
+     * field.
+     */
+    protected function getSubtypeFieldDefs(string $entityName, string $field): ?array
+    {
+        return $this->getServiceFactory()->create('ExportConfiguratorItem')->getSubtypeFieldDefs($entityName, $field);
     }
 
     public function addAttributes(string $entityName, string $id, array $attributesIds, bool $allLanguages = false): bool
@@ -720,7 +730,8 @@ class ExportFeed extends Base
                     // Language-pinned items (those already with a multilangLocale) are left untouched.
                     // Items generated from allAttributes with selectedLanguageOnly=false already carry
                     // the correct field name for each language variant and must not be redirected.
-                    $fieldDefs = $this->getMetadata()->get("entityDefs.$entityName.fields.$fieldName");
+                    $fieldDefs = $this->getMetadata()->get("entityDefs.$entityName.fields.$fieldName")
+                        ?? $eciService->getSubtypeFieldDefs($entityName, (string)$fieldName);
                     if (!empty($fieldDefs['isMultilang']) && !property_exists($item, 'skipLanguageRedirect')) {
                         $row['field'] = $fieldName . ucfirst(Language::languageToField($contentLanguageCode));
                         $item->set('name', $row['field']);
@@ -734,7 +745,7 @@ class ExportFeed extends Base
                     $exportBy = $item->get('exportBy');
                     if (!empty($exportBy) && is_array($exportBy)) {
                         $foreignEntityName = $this->getMetadata()->get("entityDefs.$entityName.links.$fieldName.entity")
-                            ?? $this->getMetadata()->get("entityDefs.$entityName.fields.$fieldName.entity");
+                            ?? $fieldDefs['entity'] ?? null;
                         if (!empty($foreignEntityName)) {
                             $suffix          = ucfirst(Language::languageToField($contentLanguageCode));
                             $row['exportBy'] = array_map(function (string $byField) use ($foreignEntityName, $suffix): string {
@@ -982,6 +993,14 @@ class ExportFeed extends Base
         }
 
         foreach ($entityDefs as $field => $fieldDefs) {
+            // a field of a subtype is not a field of the entity, its defs are taken from the subtype
+            if (empty($fieldDefs['type'])) {
+                $fieldDefs = $this->getSubtypeFieldDefs($scope, (string)$field);
+                if ($fieldDefs === null) {
+                    continue;
+                }
+            }
+
             if (!empty($fieldDefs['exportDisabled'])) {
                 continue;
             }
@@ -1211,7 +1230,8 @@ class ExportFeed extends Base
             }
             // a virtual field is not a field of the entity, a module describes it for the export
             $fieldDefs = $this->getMetadata()->get("entityDefs.$entityName.fields.{$item->get('name')}")
-                ?? $this->getMetadata()->get(['scopes', $entityName, 'exportVirtualFields', $item->get('name')]);
+                ?? $this->getMetadata()->get(['scopes', $entityName, 'exportVirtualFields', $item->get('name')])
+                ?? $this->getSubtypeFieldDefs($entityName, (string)$item->get('name'));
             if (empty($fieldDefs)) {
                 return false;
             }

@@ -435,7 +435,8 @@ abstract class AbstractExportType
 
         $list = [];
         foreach ($result['collection'] as $entity) {
-            $list[] = array_merge($entity->toArray(), ['_entity' => $entity]);
+            // the values of the fields of the subtypes come in the meta, named "<Subtype>_<attribute>"
+            $list[] = array_merge($entity->toArray(), $entity->get('_meta')['subtypeFields'] ?? [], ['_entity' => $entity]);
         }
 
         return $list;
@@ -959,6 +960,8 @@ abstract class AbstractExportType
      */
     protected function putVirtualFieldsRequestData(array &$params): void
     {
+        $this->putSubtypeFieldsRequestData($params);
+
         $virtualFields = $this->getMetadata()->get(['scopes', $this->data['feed']['entity'] ?? '', 'exportVirtualFields'], []);
         if (empty($virtualFields)) {
             return;
@@ -969,6 +972,33 @@ abstract class AbstractExportType
                 if (!in_array($value, $params[$key] ?? [], true)) {
                     $params[$key][] = $value;
                 }
+            }
+        }
+    }
+
+    /**
+     * The fields of the subtypes, named "<Subtype>_<field>", are selected only when the select asks for them. Their
+     * values come in the meta of the records of these subtypes.
+     */
+    protected function putSubtypeFieldsRequestData(array &$params): void
+    {
+        $entityName = (string)($this->data['feed']['entity'] ?? '');
+        if (empty($this->getMetadata()->get(['scopes', $entityName, 'hasSubtypeFields']))) {
+            return;
+        }
+
+        $convertor = $this->getDataConvertor();
+        foreach ($this->data['feed']['data']['configuration'] ?? [] as $item) {
+            if (($item['type'] ?? null) !== 'Field' || !empty($item['entityAttributeId']) || empty($item['field'])) {
+                continue;
+            }
+
+            $field = (string)$item['field'];
+            if (
+                $convertor->getSubtypeFieldDefs($entityName, $field) !== null
+                && !in_array($field, $params['subtypeFields'] ?? [], true)
+            ) {
+                $params['subtypeFields'][] = $field;
             }
         }
     }
