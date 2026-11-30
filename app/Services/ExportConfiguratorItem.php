@@ -16,6 +16,7 @@ namespace Export\Services;
 use Atro\Core\Exceptions\NotFound;
 use Atro\Core\Templates\Services\Base;
 use Atro\Core\Utils\Language;
+use Atro\Core\Utils\Metadata;
 use Espo\ORM\Entity;
 
 class ExportConfiguratorItem extends Base
@@ -58,7 +59,8 @@ class ExportConfiguratorItem extends Base
             // prepare field defs
             $fieldDefs = $this->getMetadata()->get("entityDefs.{$entity->get('entity')}.fields.{$entity->get('name')}");
             if (empty($fieldDefs)) {
-                $fieldDefs = $this->getVirtualFieldDefs($entity->get('entity'), (string)$entity->get('name'));
+                $fieldDefs = $this->getVirtualFieldDefs($entity->get('entity'), (string)$entity->get('name'))
+                    ?? $this->getSubtypeFieldDefs($entity->get('entity'), (string)$entity->get('name'));
             }
             if (empty($fieldDefs)) {
                 $this->getServiceFactory()->create('ExportFeed')->putAttributesToMetadata($feed->get('id'));
@@ -137,9 +139,17 @@ class ExportConfiguratorItem extends Base
             case 'code':
                 return (string)$entity->get('name');
             default:
-                return !empty($entity->get('entityAttributeId'))
-                    ? $this->resolveAttributePropertyColumnName($entity->get('entityAttributeId'), $columnType, $localeId)
-                    : $this->resolveEntityFieldPropertyColumnName($entity->get('entity'), $entity->get('name'), $columnType);
+                if (!empty($entity->get('entityAttributeId'))) {
+                    return $this->resolveAttributePropertyColumnName($entity->get('entityAttributeId'), $columnType, $localeId);
+                }
+
+                // a field of a subtype is a field of the subtype entity
+                $subtypeFieldDefs = $this->getSubtypeFieldDefs($entity->get('entity'), (string)$entity->get('name'));
+                if ($subtypeFieldDefs !== null) {
+                    return $this->resolveEntityFieldPropertyColumnName($subtypeFieldDefs['subtype'], $subtypeFieldDefs['subtypeField'], $columnType);
+                }
+
+                return $this->resolveEntityFieldPropertyColumnName($entity->get('entity'), $entity->get('name'), $columnType);
         }
     }
 
@@ -273,6 +283,39 @@ class ExportConfiguratorItem extends Base
         }
 
         return $this->getMetadata()->get(['scopes', $entityName, 'exportVirtualFields', $field]);
+    }
+
+    /**
+     * The defs of a field of a subtype exported on its supertype under the name "<Subtype>_<field>", with the names of
+     * the subtype and of its field in "subtype" and "subtypeField". Null for any other field, for an attribute of a field,
+     * e.g. "<Subtype>_<link>Id", and for a field that is not exported.
+     */
+    public function getSubtypeFieldDefs(?string $entityName, string $field): ?array
+    {
+        if (empty($entityName) || $field === '') {
+            return null;
+        }
+
+        $subtypeField = $this->getMetadata()->getSubtypeField($entityName, $field);
+        if ($subtypeField === null || $subtypeField['field'] !== $subtypeField['attribute']) {
+            return null;
+        }
+
+        $subtype = $subtypeField['entityName'];
+        $fieldDefs = $this->getMetadata()->get(['entityDefs', $subtype, 'fields', $subtypeField['field']], []);
+        if (!empty($fieldDefs['exportDisabled'])) {
+            return null;
+        }
+
+        $fieldDefs = Metadata::prepareSubtypeFieldDefs(
+            $field,
+            $fieldDefs,
+            $this->getMetadata()->get(['entityDefs', $subtype, 'links', $subtypeField['field']], [])
+        );
+        $fieldDefs['subtype'] = $subtype;
+        $fieldDefs['subtypeField'] = $subtypeField['field'];
+
+        return $fieldDefs;
     }
 
     protected function translateFieldColumnName(string $localeId, string $entity, string $field, string $category = 'fields'): string

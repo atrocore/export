@@ -519,7 +519,9 @@ class Simple extends AbstractExportType
 
                     switch ($sheetCol['type']) {
                         case 'Field':
-                            $cellType = $entityDefs['fields'][$sheetCol['field']]['type'] ?? null;
+                            $cellType = $entityDefs['fields'][$sheetCol['field']]['type']
+                                ?? $this->getDataConvertor()->getSubtypeFieldDefs($sheet['entity'], (string)$sheetCol['field'])['type']
+                                ?? null;
                             if (in_array($cellType, ['varchar', 'text', 'enum', 'multiEnum', 'wysiwyg'])) {
                                 foreach ($column->getCellIterator($startRow) as $cell) {
                                     $cell->setValueExplicit($cell->getValue(), DataType::TYPE_STRING2);

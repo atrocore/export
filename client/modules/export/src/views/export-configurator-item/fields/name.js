@@ -160,6 +160,11 @@ Espo.define('export:views/export-configurator-item/fields/name', 'views/fields/e
 
                             entity = fieldDefs.entity || 'Attribute';
                         }
+
+                        const subtypeFieldDefs = this.getSubtypeFieldDefs();
+                        if (subtypeFieldDefs) {
+                            entity = subtypeFieldDefs.type === 'measure' ? 'Unit' : subtypeFieldDefs.entity;
+                        }
                     }
 
                     if (entity) {
@@ -197,6 +202,19 @@ Espo.define('export:views/export-configurator-item/fields/name', 'views/fields/e
             return this.translate(field, 'fields', entity);
         },
 
+        /**
+         * The defs of the field of a subtype the item exports, named "<Subtype>_<field>", as the server gives them with
+         * the names of the subtype and of its field. Null for any other field.
+         */
+        getSubtypeFieldDefs() {
+            const fieldDefs = this.model.get('fieldDefs');
+            if (!fieldDefs || !fieldDefs.subtype || fieldDefs.name !== this.model.get('name')) {
+                return null;
+            }
+
+            return fieldDefs;
+        },
+
         getVirtualFieldDefs(field, entity) {
             if (this.getMetadata().get(['entityDefs', entity, 'fields', field])) {
                 return null;
@@ -232,6 +250,12 @@ Espo.define('export:views/export-configurator-item/fields/name', 'views/fields/e
                     if (!result[name]) {
                         result[name] = virtualFields[name];
                     }
+                }
+
+                // a field of a subtype is added by its own action, so only the one of the item is listed
+                const subtypeFieldDefs = this.getSubtypeFieldDefs();
+                if (subtypeFieldDefs) {
+                    result[subtypeFieldDefs.name] = subtypeFieldDefs;
                 }
             }
 

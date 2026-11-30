@@ -31,7 +31,7 @@ class LinkType extends AbstractType
         $result[$column] = $configuration['markForNoRelation'];
 
         $linkId = $record[$this->getFieldName($field)];
-        $metadata = $this->getMetadata()->get(['entityDefs', $entity, 'fields', $field]);
+        $metadata = $this->convertor->getFieldDefs($entity, $field);
         $type = $metadata['type'] ?? null;
         $isUnit = $type == 'link' && !empty($metadata['unitIdField']);
 
@@ -277,7 +277,7 @@ class LinkType extends AbstractType
 
     protected function getForeignEntityName(string $entity, string $field): string
     {
-        return $this->convertor->getMetadata()->get(['entityDefs', $entity, 'links', $field, 'entity']) ?? $this->convertor->getMetadata()->get(['entityDefs', $entity, 'fields', $field, 'entity']);
+        return $this->convertor->getMetadata()->get(['entityDefs', $entity, 'links', $field, 'entity']) ?? $this->convertor->getFieldDefs($entity, $field)['entity'];
     }
 
     protected function needToCallForeignEntity(array $exportBy): bool

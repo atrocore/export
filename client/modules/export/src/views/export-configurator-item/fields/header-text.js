@@ -87,6 +87,19 @@ Espo.define('export:views/export-configurator-item/fields/header-text', 'views/f
             }
         },
 
+        /**
+         * The defs of the field of a subtype the item exports, named "<Subtype>_<field>", as the server gives them with
+         * the names of the subtype and of its field. Null for any other field.
+         */
+        getSubtypeFieldDefs() {
+            const fieldDefs = this.model.get('fieldDefs');
+            if (!fieldDefs || !fieldDefs.subtype || fieldDefs.name !== this.model.get('name')) {
+                return null;
+            }
+
+            return fieldDefs;
+        },
+
         getVirtualFieldDefs() {
             const entity = this.model.get('entity');
             const field = this.model.get('name');
@@ -208,8 +221,10 @@ Espo.define('export:views/export-configurator-item/fields/header-text', 'views/f
         // a literal field key though (it's derived from the field's own link defs - see
         // Atro\Repositories\EntityField::prepareItem()), so it needs its own lookup.
         prepareEntityFieldPropertyValue(headerProperty) {
-            const entityType = this.model.get('entity');
-            const fieldName = this.model.get('name');
+            // a field of a subtype is a field of the subtype entity
+            const subtypeFieldDefs = this.getSubtypeFieldDefs();
+            const entityType = subtypeFieldDefs ? subtypeFieldDefs.subtype : this.model.get('entity');
+            const fieldName = subtypeFieldDefs ? subtypeFieldDefs.subtypeField : this.model.get('name');
 
             const value = headerProperty === 'foreignCode'
                 ? this.getMetadata().get(`entityDefs.${entityType}.links.${fieldName}.foreign`)
