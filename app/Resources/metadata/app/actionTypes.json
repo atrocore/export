@@ -1,0 +1,9 @@
+{
+  "export": {
+    "className": "\\Export\\ActionTypes\\Export"
+  },
+  "reExportFailedJob": {
+    "className": "\\Export\\ActionTypes\\ReExportFailedJob",
+    "filterable": true
+  }
+}
