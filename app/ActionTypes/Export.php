@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Export\ActionTypes;
 
-use Atro\ActionTypes\AbstractAction;
+use Atro\Core\ActionTypes\AbstractAction;
 use Atro\Core\EventManager\Event;
 use Atro\Core\Utils\Note as NoteUtil;
 use Atro\DTOs\ActionResultDTO;

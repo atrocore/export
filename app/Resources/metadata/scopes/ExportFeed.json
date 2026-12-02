@@ -20,8 +20,6 @@
   "disabledFieldsForCopyConfigurations": [
     "exportJobs",
     "exportJobsIds",
-    "scheduledJobs",
-    "scheduledJobsIds",
     "configuratorItemsIds"
   ],
   "hideFieldTypeFilters": true,
