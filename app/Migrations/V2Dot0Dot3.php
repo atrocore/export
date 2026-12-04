@@ -55,16 +55,6 @@ class V2Dot0Dot3 extends Base
         foreach ($this->schemasDiffToSql($fromSchema, $toSchema) as $sql) {
             $this->getDbal()->executeStatement($sql);
         }
-
-        if ($this->isPgSQL()) {
-            foreach (['export_http_header', 'export_http_validator'] as $tableName) {
-                $this->getDbal()->executeStatement(sprintf(
-                    'CREATE INDEX IF NOT EXISTS %s ON %s USING GIN ("name" gin_trgm_ops)',
-                    $this->generateIndexName($tableName . '_name_gin'),
-                    $tableName
-                ));
-            }
-        }
     }
 
     /**
