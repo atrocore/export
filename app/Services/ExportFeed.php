@@ -820,6 +820,17 @@ class ExportFeed extends Base
             $result['data']->configuration = json_decode(json_encode($this->prepareFeedDataConfiguration($feed, $contentLanguageCode, $contentLocaleId)));
         }
 
+        // the headers of the HTTP request of the feed
+        $result['httpHeaders'] = [];
+        if ($feed->get('type') === 'http') {
+            foreach ($feed->get('exportHttpHeaders') ?? [] as $header) {
+                $result['httpHeaders'][] = [
+                    'key'   => $header->get('name'),
+                    'value' => $header->get('value'),
+                ];
+            }
+        }
+
         return $this
             ->getEventManager()
             ->dispatch('ExportFeedService', 'prepareFeedData', new Event(['feed' => $feed, 'result' => $result]))

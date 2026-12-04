@@ -5,7 +5,9 @@
         "ExportJob": "Realizacja eksportu",
         "ActionTypeExport": "Akcja: Eksportuj kanał",
         "ActionTypeReExportFailedJob": "Akcja: Ponów nieudane zadanie eksportu",
-        "ExportFeedTypeSimple": "Kanał eksportu: Plik"
+        "ExportFeedTypeSimple": "Kanał eksportu: Plik",
+        "ExportHttpHeader": "Nagłówek",
+        "ExportHttpValidator": "Export Http Validator"
     },
     "scopeNamesPlural": {
         "ExportFeed": "Eksportuj kanały",
@@ -13,7 +15,9 @@
         "ExportJob": "Wykonanie eksportu",
         "ActionTypeExport": "Akcja: Eksportuj kanał",
         "ActionTypeReExportFailedJob": "Akcja: Ponów nieudane zadanie eksportu",
-        "ExportFeedTypeSimple": "Plik kanału eksportu"
+        "ExportFeedTypeSimple": "Plik kanału eksportu",
+        "ExportHttpHeader": "Nagłówki",
+        "ExportHttpValidator": "Walidatory eksportu http"
     },
     "labels": {
         "Generate": "Generuj",
@@ -27,7 +31,8 @@
         "selectFields": "Proszę wybrać pole(a)",
         "addFixed": "Proszę dodać stałą wartość",
         "addScript": "Proszę dodać skrypt",
-        "addAllAttributes": "Proszę dodać wszystkie atrybuty"
+        "addAllAttributes": "Proszę dodać wszystkie atrybuty",
+        "trySendRequestAgain": "Proszę wysłać ponownie żądanie"
     },
     "dashlets": {
         "DataSyncErrorsExport": "Błędy synchronizacji danych podczas eksportu"

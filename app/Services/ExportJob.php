@@ -106,7 +106,7 @@ class ExportJob extends Base
             throw new Forbidden();
         }
 
-        if ($exportFeed->get('type') !== 'httpPro') {
+        if ($exportFeed->get('type') !== 'http') {
             return false;
         }
 

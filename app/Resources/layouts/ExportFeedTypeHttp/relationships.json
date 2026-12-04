@@ -1,0 +1,15 @@
+[
+  {
+    "name": "exportHttpHeaders",
+    "canClose": false
+  },
+  {
+    "name": "configuratorItems"
+  },
+  {
+    "name": "entityFilterResult"
+  },
+  {
+    "name": "exportJobs"
+  }
+]

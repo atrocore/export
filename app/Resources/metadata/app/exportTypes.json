@@ -10,5 +10,13 @@
       "xml",
       "sql"
     ]
+  },
+  "http": {
+    "className": "\\Export\\ExportTypes\\Http",
+    "fileTypeRequired": false,
+    "fileTypes": [
+      "json",
+      "xml"
+    ]
   }
 }

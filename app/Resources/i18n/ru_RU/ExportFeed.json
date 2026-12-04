@@ -40,7 +40,13 @@
         "folder": "Папка",
         "files": "Файлы",
         "numberOfHeaders": "Количество заголовков",
-        "contentLanguage": "Язык контента"
+        "contentLanguage": "Язык контента",
+        "exportHttpHeaders": "Заголовки",
+        "httpUrl": "URL",
+        "httpMethod": "Метод",
+        "processResponse": "Импортируйте фид для обработки ответов",
+        "processResponseFormatter": "Форматировщик вложений для импорта корма",
+        "exportHttpValidator": "Валидатор ответов"
     },
     "labels": {
         "typeToSearch": "Введите для поиска...",
@@ -68,7 +74,8 @@
         "DynamicExport": "Динамический экспорт",
         "selectAllLanguages": "Выбрать (все языки)",
         "exportParameters": "Параметры экспорта",
-        "contentLanguage": "Язык содержимого"
+        "contentLanguage": "Язык содержимого",
+        "http": "HTTP Запрос"
     },
     "actions": {
         "tryAgainExportJob": "Повторить попытку",
@@ -111,7 +118,9 @@
         "exportByMaxDepth": "Указывает максимальную глубину отношений в поле конфигуратора \"Related Entity Fields\".",
         "useQuoteForAll": "Все значения в экспортируемом файле будут заключены в кавычки",
         "limit": "Большее количество означает, что нужно выполнить меньше фоновых заданий.",
-        "separateJob": "Система создаст отдельный файл экспорта для каждого задания экспорта."
+        "separateJob": "Система создаст отдельный файл экспорта для каждого задания экспорта.",
+        "httpUrl": "Вы можете использовать синтаксис шаблонизатора <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a>.",
+        "exportHttpTwigBody": "Вы можете использовать синтаксис шаблонизатора <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a>."
     },
     "options": {
         "fileType": {
@@ -122,7 +131,8 @@
             "sql": "SQL"
         },
         "type": {
-            "simple": "Файл"
+            "simple": "Файл",
+            "http": "HTTP Запрос"
         }
     },
     "boolFilters": {
@@ -139,5 +149,8 @@
             "filename": "Имя файла по умолчанию, генерируемое системой",
             "interation": "Номер итерации задания"
         }
+    },
+    "links": {
+        "exportHttpHeaders": "Заголовки"
     }
 }

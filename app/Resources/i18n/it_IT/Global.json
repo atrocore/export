@@ -5,7 +5,9 @@
         "ExportJob": "Esecuzione dell'esportazione",
         "ActionTypeExport": "Azione: Esportazione di mangimi",
         "ActionTypeReExportFailedJob": "Azione: Riesporta lavoro non riuscito",
-        "ExportFeedTypeSimple": "Feed di esportazione: File"
+        "ExportFeedTypeSimple": "Feed di esportazione: File",
+        "ExportHttpHeader": "Intestazione",
+        "ExportHttpValidator": "Esportazione del validatore Http"
     },
     "scopeNamesPlural": {
         "ExportFeed": "Esportazione di feed",
@@ -13,7 +15,9 @@
         "ExportJob": "Esecuzioni di esportazione",
         "ActionTypeExport": "Azione: Esportazione di mangimi",
         "ActionTypeReExportFailedJob": "Azione: Riesporta lavoro non riuscito",
-        "ExportFeedTypeSimple": "Feed di esportazione: file"
+        "ExportFeedTypeSimple": "Feed di esportazione: file",
+        "ExportHttpHeader": "Intestazioni",
+        "ExportHttpValidator": "Esportazione di validatori Http"
     },
     "labels": {
         "removeAllItems": "Rimuovi tutto",
@@ -27,7 +31,8 @@
         "addScript": "Aggiungi script",
         "exportErrorDuring24Hours": "Errore nell'esportazione dei feed/esecuzioni durante le 24 ore",
         "exportErrorDuring7Days": "Errore nell'esportazione dei feed/esecuzioni durante 7 giorni",
-        "exportErrorDuring28Days": "Errore nell'esportazione di Feed/Esecuzioni durante 28 giorni"
+        "exportErrorDuring28Days": "Errore nell'esportazione di Feed/Esecuzioni durante 28 giorni",
+        "trySendRequestAgain": "Invia di nuovo la richiesta"
     },
     "twig": {
         "filters": {

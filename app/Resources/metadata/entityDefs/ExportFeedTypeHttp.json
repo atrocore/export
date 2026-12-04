@@ -1,0 +1,39 @@
+{
+  "fields": {
+    "connection": {
+      "type": "link",
+      "view": "export:views/export-feed/fields/connection"
+    },
+    "httpMethod": {
+      "type": "enum",
+      "options": [
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "GET"
+      ],
+      "default": "POST",
+      "required": true
+    },
+    "httpUrl": {
+      "type": "text",
+      "tooltip": true,
+      "required": true
+    },
+    "exportHttpValidator": {
+      "type": "link"
+    }
+  },
+  "links": {
+    "connection": {
+      "type": "belongsTo",
+      "entity": "Connection"
+    },
+    "exportHttpValidator": {
+      "type": "belongsTo",
+      "entity": "ExportHttpValidator",
+      "foreign": "exportFeeds"
+    }
+  }
+}

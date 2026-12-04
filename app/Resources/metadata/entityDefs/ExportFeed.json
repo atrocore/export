@@ -716,6 +716,13 @@
           ]
         }
       }
+    },
+    "exportHttpHeaders": {
+      "type": "linkMultiple",
+      "layoutDetailDisabled": true,
+      "layoutMassUpdateDisabled": true,
+      "noLoad": true,
+      "importDisabled": true
     }
   },
   "links": {
@@ -752,6 +759,11 @@
       "type": "belongsTo",
       "entity": "Language",
       "skipOrmDefs": true
+    },
+    "exportHttpHeaders": {
+      "type": "hasMany",
+      "foreign": "exportFeed",
+      "entity": "ExportHttpHeader"
     }
   },
   "collection": {

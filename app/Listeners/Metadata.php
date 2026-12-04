@@ -54,6 +54,31 @@ class Metadata extends AbstractMetadataListener
             ];
         }
 
+        // the response of the HTTP request of an export feed can be processed by an import feed
+        if (!empty($data['entityDefs']['ImportFeed'])) {
+            $data['entityDefs']['ExportFeedTypeHttp']['fields']['processResponse'] = [
+                'type' => 'link',
+            ];
+            $data['entityDefs']['ExportFeedTypeHttp']['links']['processResponse'] = [
+                'type'   => 'belongsTo',
+                'entity' => 'ImportFeed',
+            ];
+            $data['entityDefs']['ExportFeedTypeHttp']['fields']['processResponseFormatter'] = [
+                'type'                  => 'text',
+                'view'                  => 'views/fields/script',
+                'conditionalProperties' => [
+                    'visible' => [
+                        'conditionGroup' => [
+                            [
+                                'type'      => 'isNotEmpty',
+                                'attribute' => 'processResponseId',
+                            ],
+                        ],
+                    ],
+                ],
+            ];
+        }
+
         foreach ($this->getMemoryStorage()->get('dynamic_action') ?? [] as $action) {
             if ($action['type'] === 'export' && !empty($action['source_entity']) && !empty($action['usage'])) {
                 $params = [

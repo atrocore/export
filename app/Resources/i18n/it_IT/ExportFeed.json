@@ -41,7 +41,13 @@
         "useQuoteForAll": "Utilizzi le virgolette per tutti i valori",
         "files": "File",
         "numberOfHeaders": "Numero di intestazioni",
-        "contentLanguage": "Lingua dei contenuti"
+        "contentLanguage": "Lingua dei contenuti",
+        "exportHttpHeaders": "Intestazioni",
+        "httpUrl": "URL",
+        "httpMethod": "Metodo",
+        "processResponse": "Importazione del Feed per l'elaborazione della risposta",
+        "processResponseFormatter": "Importazione del formattatore di allegati del mangime",
+        "exportHttpValidator": "Validatore di risposte"
     },
     "options": {
         "fileType": {
@@ -52,7 +58,8 @@
             "sql": "SQL"
         },
         "type": {
-            "simple": "File"
+            "simple": "File",
+            "http": "Richiesta HTTP"
         }
     },
     "labels": {
@@ -81,7 +88,8 @@
         "DynamicExport": "Esportazione dinamica",
         "selectAllLanguages": "Seleziona (tutte le lingue)",
         "exportParameters": "Parametri di esportazione",
-        "contentLanguage": "Lingua dei contenuti"
+        "contentLanguage": "Lingua dei contenuti",
+        "http": "Richiesta HTTP"
     },
     "actions": {
         "cancelExportJob": "Annulla",
@@ -124,7 +132,9 @@
         "exportByMaxDepth": "Specifica la profondità massima delle relazioni nel campo del configuratore \"Campi di entità correlate\".",
         "useQuoteForAll": "Tutti i valori nel file esportato saranno racchiusi tra virgolette.",
         "limit": "Un importo più alto significa che devono essere eseguiti meno lavori in background.",
-        "separateJob": "Il sistema genererà un file di esportazione separato per ogni lavoro di esportazione."
+        "separateJob": "Il sistema genererà un file di esportazione separato per ogni lavoro di esportazione.",
+        "httpUrl": "Può utilizzare la sintassi per <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a> motore di template.",
+        "exportHttpTwigBody": "Può utilizzare la sintassi per <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a> motore di template."
     },
     "boolFilters": {
         "onlyExportFailed24Hours": "Esporta solo i feed che non hanno funzionato nelle ultime 24 ore.",
@@ -140,5 +150,8 @@
             "filename": "Nome del file predefinito generato dal sistema",
             "interation": "Numero di iterazione del lavoro"
         }
+    },
+    "links": {
+        "exportHttpHeaders": "Intestazioni"
     }
 }

@@ -5,7 +5,9 @@
         "ExportJob": "Exécution d'export",
         "ActionTypeExport": "Action: Flux d'export",
         "ActionTypeReExportFailedJob": "Action: Réexporter la tâche échouée",
-        "ExportFeedTypeSimple": "Flux d’export : Fichier"
+        "ExportFeedTypeSimple": "Flux d’export : Fichier",
+        "ExportHttpHeader": "En-tête",
+        "ExportHttpValidator": "Validateur de l'export HTTP"
     },
     "scopeNamesPlural": {
         "ExportFeed": "Flux d'exports",
@@ -13,7 +15,9 @@
         "ExportJob": "Exécutions d'export",
         "ActionTypeExport": "Action: Flux d'export",
         "ActionTypeReExportFailedJob": "Action: Réexporter la tâche échouée",
-        "ExportFeedTypeSimple": "Flux d’export : fichier"
+        "ExportFeedTypeSimple": "Flux d’export : fichier",
+        "ExportHttpHeader": "En-têtes",
+        "ExportHttpValidator": "Validateur d'export HTTP"
     },
     "labels": {
         "Generate": "Générer",
@@ -27,7 +31,8 @@
         "selectFields": "Sélectionner des champs",
         "addFixed": "Ajouter une valeur fixe",
         "addScript": "Ajouter un script",
-        "addAllAttributes": "Ajouter tous les attributs"
+        "addAllAttributes": "Ajouter tous les attributs",
+        "trySendRequestAgain": "Renvoyer la requête"
     },
     "dashlets": {
         "DataSyncErrorsExport": "Erreurs de synchronisation des données pour l'export"

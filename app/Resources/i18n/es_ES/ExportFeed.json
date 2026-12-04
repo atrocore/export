@@ -41,7 +41,13 @@
         "useQuoteForAll": "Utilice comillas para todos los valores",
         "files": "Archivos",
         "numberOfHeaders": "Número de encabezados",
-        "contentLanguage": "Idioma del contenido"
+        "contentLanguage": "Idioma del contenido",
+        "exportHttpHeaders": "Cabeceras",
+        "httpUrl": "URL",
+        "httpMethod": "Método",
+        "processResponse": "Feed de importación para el procesamiento de respuestas",
+        "processResponseFormatter": "Importar el formateador de archivos adjuntos Feed",
+        "exportHttpValidator": "Validador de respuestas"
     },
     "options": {
         "fileType": {
@@ -52,7 +58,8 @@
             "sql": "SQL"
         },
         "type": {
-            "simple": "Archivo"
+            "simple": "Archivo",
+            "http": "Solicitud HTTP"
         }
     },
     "labels": {
@@ -81,7 +88,8 @@
         "DynamicExport": "Exportación dinámica",
         "selectAllLanguages": "Seleccionar (todos los idiomas)",
         "exportParameters": "Parámetros de exportación",
-        "contentLanguage": "Idioma del contenido"
+        "contentLanguage": "Idioma del contenido",
+        "http": "Solicitud HTTP"
     },
     "actions": {
         "cancelExportJob": "Cancelar",
@@ -124,7 +132,9 @@
         "exportByMaxDepth": "Especifica la profundidad máxima de las relaciones en el campo del configurador \"Campos de entidad relacionados\"",
         "useQuoteForAll": "Todos los valores del archivo exportado irán entre comillas",
         "limit": "Una cantidad mayor significa que deben ejecutarse menos trabajos en segundo plano.",
-        "separateJob": "El sistema generará un fichero de exportación distinto para cada trabajo de exportación."
+        "separateJob": "El sistema generará un fichero de exportación distinto para cada trabajo de exportación.",
+        "httpUrl": "Puede utilizar la sintaxis del motor de plantillas <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a>.",
+        "exportHttpTwigBody": "Puede utilizar la sintaxis del motor de plantillas <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a>."
     },
     "boolFilters": {
         "onlyExportFailed24Hours": "Sólo Exportar Feeds que fallaron durante las últimas 24 horas",
@@ -140,5 +150,8 @@
             "filename": "Nombre de archivo por defecto generado por el sistema",
             "interation": "Número de iteración del trabajo"
         }
+    },
+    "links": {
+        "exportHttpHeaders": "Cabeceras"
     }
 }

@@ -5,7 +5,9 @@
         "ExportJob": "Ejecución de exportaciones",
         "ActionTypeExport": "Acción: Exportación",
         "ActionTypeReExportFailedJob": "Acción: Reexportar trabajo fallido",
-        "ExportFeedTypeSimple": "Feed de exportación: archivo"
+        "ExportFeedTypeSimple": "Feed de exportación: archivo",
+        "ExportHttpHeader": "Encabezado",
+        "ExportHttpValidator": "Validador Http de exportación"
     },
     "twig": {
         "filters": {
@@ -26,7 +28,9 @@
         "ExportJob": "Ejecuciones de exportación",
         "ActionTypeExport": "Acción: Exportación",
         "ActionTypeReExportFailedJob": "Acción: Reexportar trabajo fallido",
-        "ExportFeedTypeSimple": "Feed de exportación: archivo"
+        "ExportFeedTypeSimple": "Feed de exportación: archivo",
+        "ExportHttpValidator": "Validadores Http de exportación",
+        "ExportHttpHeader": "Cabeceras"
     },
     "labels": {
         "tryAgain": "Exportar de nuevo",
@@ -40,7 +44,8 @@
         "exportErrorDuring7Days": "Error de exportación de feeds/ejecuciones durante 7 días",
         "exportErrorDuring28Days": "Errores en las alimentaciones/ejecuciones de exportación durante 28 días",
         "Generate": "Generar",
-        "filter": "Filtro"
+        "filter": "Filtro",
+        "trySendRequestAgain": "Reenviar solicitud"
     },
     "boolFilters": {
         "unexported": "Sin exportar"

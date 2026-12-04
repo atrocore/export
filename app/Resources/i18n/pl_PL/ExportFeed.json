@@ -41,7 +41,13 @@
         "folder": "Folder",
         "files": "Pliki",
         "numberOfHeaders": "Liczba nagłówków",
-        "contentLanguage": "Język treści"
+        "contentLanguage": "Język treści",
+        "exportHttpHeaders": "Nagłówki",
+        "httpUrl": "URL AtroCore",
+        "httpMethod": "Metoda",
+        "processResponse": "Proszę zaimportować plik Feed do przetwarzania odpowiedzi",
+        "processResponseFormatter": "Formatowanie załączników Import Feed",
+        "exportHttpValidator": "Walidator odpowiedzi"
     },
     "options": {
         "fileType": {
@@ -52,7 +58,8 @@
             "sql": "SQL"
         },
         "type": {
-            "simple": "Plik"
+            "simple": "Plik",
+            "http": "Żądanie HTTP"
         }
     },
     "labels": {
@@ -81,7 +88,8 @@
         "DynamicExport": "Eksport dynamiczny",
         "selectAllLanguages": "Wybierz (wszystkie języki)",
         "exportParameters": "Parametry eksportu",
-        "contentLanguage": "Język treści"
+        "contentLanguage": "Język treści",
+        "http": "Żądanie HTTP"
     },
     "actions": {
         "cancelExportJob": "Anuluj",
@@ -124,7 +132,9 @@
         "maxWorkers": "Określa to, ilu pracowników może równolegle wykonać ten feed.",
         "useQuoteForAll": "Wszystkie wartości w wyeksportowanym pliku zostaną ujęte w cudzysłów",
         "limit": "Wyższa wartość oznacza mniejszą liczbę zadań wykonywanych w tle.",
-        "separateJob": "System wygeneruje oddzielny plik eksportu dla każdego zadania eksportu."
+        "separateJob": "System wygeneruje oddzielny plik eksportu dla każdego zadania eksportu.",
+        "httpUrl": "Możesz używać składni silnika szablonów <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a>.",
+        "exportHttpTwigBody": "Możesz używać składni silnika szablonów <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a>."
     },
     "boolFilters": {
         "onlyExportFailed24Hours": "Tylko przesyłki eksportu, które nie powiodły się w ciągu ostatnich 24 godzin",
@@ -140,5 +150,8 @@
             "filename": "Domyślna nazwa pliku generowana przez system",
             "interation": "Numer iteracji zadania"
         }
+    },
+    "links": {
+        "exportHttpHeaders": "Nagłówki"
     }
 }
