@@ -106,7 +106,6 @@
     },
     "exportHttpHeaders": {
       "select": false,
-      "view": "export:views/export-feed/record/panels/headers",
       "actions": {
         "unlinkRelated": {
           "disabled": true
