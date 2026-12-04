@@ -30,7 +30,69 @@ class V2Dot0Dot3 extends Base
 
     public function up(): void
     {
+        $this->createEntityTables();
         $this->migrateExportFeed();
+    }
+
+    /**
+     * The tables of the headers and of the response validators of the HTTP request export feeds. They exist when the
+     * module Export HTTP was installed.
+     */
+    protected function createEntityTables(): void
+    {
+        $fromSchema = $this->getCurrentSchema();
+        $toSchema = clone $fromSchema;
+
+        $this->createEntityTable($toSchema, 'export_http_header', [
+            'value'          => ['text'],
+            'export_feed_id' => ['string', ['length' => 36]],
+        ], ['export_feed_id']);
+
+        $this->createEntityTable($toSchema, 'export_http_validator', [
+            'validator' => ['text'],
+        ]);
+
+        foreach ($this->schemasDiffToSql($fromSchema, $toSchema) as $sql) {
+            $this->getDbal()->executeStatement($sql);
+        }
+
+        if ($this->isPgSQL()) {
+            foreach (['export_http_header', 'export_http_validator'] as $tableName) {
+                $this->getDbal()->executeStatement(sprintf(
+                    'CREATE INDEX IF NOT EXISTS %s ON %s USING GIN ("name" gin_trgm_ops)',
+                    $this->generateIndexName($tableName . '_name_gin'),
+                    $tableName
+                ));
+            }
+        }
+    }
+
+    /**
+     * A table of an entity of the type Base: the system fields, the given fields and an index on the name, on the
+     * system links and on the given links.
+     */
+    protected function createEntityTable(Schema $schema, string $tableName, array $columns, array $linkColumns = []): void
+    {
+        if ($schema->hasTable($tableName)) {
+            return;
+        }
+
+        $table = $schema->createTable($tableName);
+        $table->addColumn('id', 'string', ['length' => 36, 'notnull' => true]);
+        $table->addColumn('name', 'string', ['length' => 255, 'notnull' => false]);
+        $table->addColumn('deleted', 'boolean', ['notnull' => false, 'default' => false]);
+        foreach ($columns as $column => $definition) {
+            $table->addColumn($column, $definition[0], array_merge(['notnull' => false], $definition[1] ?? []));
+        }
+        $table->addColumn('created_at', 'datetime', ['notnull' => false]);
+        $table->addColumn('modified_at', 'datetime', ['notnull' => false]);
+        $table->addColumn('created_by_id', 'string', ['length' => 36, 'notnull' => false]);
+        $table->addColumn('modified_by_id', 'string', ['length' => 36, 'notnull' => false]);
+        $table->setPrimaryKey(['id']);
+
+        foreach (array_merge(['created_by_id', 'modified_by_id'], $linkColumns, ['name']) as $column) {
+            $table->addIndex([$column, 'deleted'], $this->generateIndexName($tableName . '_' . $column));
+        }
     }
 
     /**
