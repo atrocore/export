@@ -31,8 +31,7 @@
         "exportErrorDuring28Days": "Fehler beim Exportieren von Feeds/Ausführungen während der letzten 28 Tage",
         "selectFields": "Feld(er) auswählen",
         "addFixed": "Festen Wert hinzufügen",
-        "addScript": "Skript hinzufügen",
-        "trySendRequestAgain": "Anfrage erneut senden"
+        "addScript": "Skript hinzufügen"
     },
     "dashlets": {
         "DataSyncErrorsExport": "Synchronisierungsfehler für Datenexport"

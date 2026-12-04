@@ -79,6 +79,7 @@
     },
     "actions": {
         "tryAgainExportJob": "Повторить попытку",
+        "trySendRequestAgain": "Повторная отправка запроса",
         "cancelExportJob": "Отменить"
     },
     "messages": {

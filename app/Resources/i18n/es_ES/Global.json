@@ -44,8 +44,7 @@
         "exportErrorDuring7Days": "Error de exportación de feeds/ejecuciones durante 7 días",
         "exportErrorDuring28Days": "Errores en las alimentaciones/ejecuciones de exportación durante 28 días",
         "Generate": "Generar",
-        "filter": "Filtro",
-        "trySendRequestAgain": "Reenviar solicitud"
+        "filter": "Filtro"
     },
     "boolFilters": {
         "unexported": "Sin exportar"

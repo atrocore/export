@@ -80,7 +80,8 @@
     },
     "actions": {
         "cancelExportJob": "Abbrechen",
-        "tryAgainExportJob": "Erneut exportieren"
+        "tryAgainExportJob": "Erneut exportieren",
+        "trySendRequestAgain": "Anfrage erneut senden"
     },
     "messages": {
         "confirmTemplateGeneration": "Sind Sie sicher, dass Sie eine Vorlage erstellen wollen?",

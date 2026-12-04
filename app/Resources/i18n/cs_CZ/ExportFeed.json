@@ -93,7 +93,8 @@
     },
     "actions": {
         "cancelExportJob": "Zrušit",
-        "tryAgainExportJob": "Znovu exportovat"
+        "tryAgainExportJob": "Znovu exportovat",
+        "trySendRequestAgain": "Opětovné odeslání žádosti"
     },
     "messages": {
         "confirmTemplateGeneration": "Jste si jisti, že chcete generovat šablonu?",

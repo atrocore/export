@@ -31,8 +31,7 @@
         "addScript": "Добавьте скрипт",
         "exportErrorDuring7Days": "Ошибка экспорта Feeds/Executions в течение 7 дней",
         "exportErrorDuring28Days": "Ошибка экспорта Feeds/Executions в течение 28 дней",
-        "addAllAttributes": "Добавьте все атрибуты",
-        "trySendRequestAgain": "Повторная отправка запроса"
+        "addAllAttributes": "Добавьте все атрибуты"
     },
     "boolFilters": {
         "unexported": "Неэкспортированный"

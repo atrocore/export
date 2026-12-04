@@ -93,7 +93,8 @@
     },
     "actions": {
         "cancelExportJob": "Anuluj",
-        "tryAgainExportJob": "Eksportuj ponownie"
+        "tryAgainExportJob": "Eksportuj ponownie",
+        "trySendRequestAgain": "Proszę wysłać ponownie żądanie"
     },
     "messages": {
         "confirmTemplateGeneration": "Czy na pewno chcesz wygenerować szablon?",

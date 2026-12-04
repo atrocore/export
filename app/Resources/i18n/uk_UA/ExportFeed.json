@@ -80,7 +80,8 @@
     },
     "actions": {
         "cancelExportJob": "Скасувати",
-        "tryAgainExportJob": "Повторити спробу"
+        "tryAgainExportJob": "Повторити спробу",
+        "trySendRequestAgain": "Повторний запит"
     },
     "messages": {
         "confirmTemplateGeneration": "Ви впевнені, що хочете згенерувати шаблон?",

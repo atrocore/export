@@ -93,7 +93,8 @@
   },
   "actions": {
     "cancelExportJob": "Cancel",
-    "tryAgainExportJob": "Export again"
+    "tryAgainExportJob": "Export again",
+    "trySendRequestAgain": "Resend Request"
   },
   "messages": {
     "confirmTemplateGeneration": "Are you sure you want to generate Template?",

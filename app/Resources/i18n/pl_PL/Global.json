@@ -31,8 +31,7 @@
         "selectFields": "Proszę wybrać pole(a)",
         "addFixed": "Proszę dodać stałą wartość",
         "addScript": "Proszę dodać skrypt",
-        "addAllAttributes": "Proszę dodać wszystkie atrybuty",
-        "trySendRequestAgain": "Proszę wysłać ponownie żądanie"
+        "addAllAttributes": "Proszę dodać wszystkie atrybuty"
     },
     "dashlets": {
         "DataSyncErrorsExport": "Błędy synchronizacji danych podczas eksportu"

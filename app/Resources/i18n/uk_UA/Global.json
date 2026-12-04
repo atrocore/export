@@ -31,8 +31,7 @@
         "exportErrorDuring28Days": "Помилка експорту каналів/виконань протягом 28 днів",
         "selectFields": "Виберіть поле(и)",
         "addFixed": "Додати фіксоване значення",
-        "addScript": "Додати скрипт",
-        "trySendRequestAgain": "Повторний запит"
+        "addScript": "Додати скрипт"
     },
     "dashlets": {
         "DataSyncErrorsExport": "Помилки синхронізації експорту даних"

@@ -12,5 +12,17 @@
   "recordViews": {
     "detail": "export:views/export-job/record/detail"
   },
+  "detailActions": {
+    "tryAgainExportJob": {
+      "url": "ExportJob/{{id}}/exportAgain",
+      "refresh": true,
+      "sortOrder": 10
+    },
+    "trySendRequestAgain": {
+      "url": "ExportJob/{{id}}/resendRequest",
+      "refresh": true,
+      "sortOrder": 20
+    }
+  },
   "iconClass": "list-checks"
 }

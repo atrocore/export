@@ -31,8 +31,7 @@
         "addScript": "Aggiungi script",
         "exportErrorDuring24Hours": "Errore nell'esportazione dei feed/esecuzioni durante le 24 ore",
         "exportErrorDuring7Days": "Errore nell'esportazione dei feed/esecuzioni durante 7 giorni",
-        "exportErrorDuring28Days": "Errore nell'esportazione di Feed/Esecuzioni durante 28 giorni",
-        "trySendRequestAgain": "Invia di nuovo la richiesta"
+        "exportErrorDuring28Days": "Errore nell'esportazione di Feed/Esecuzioni durante 28 giorni"
     },
     "twig": {
         "filters": {

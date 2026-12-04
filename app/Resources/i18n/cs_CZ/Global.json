@@ -31,8 +31,7 @@
         "exportErrorDuring24Hours": "Chyba při exportu krmiv/výkonů během 24 hodin",
         "exportErrorDuring7Days": "Chyba exportu krmiv/výkonů během 7 dnů",
         "exportErrorDuring28Days": "Chyby při exportu krmiv/výkonů během 28 dnů",
-        "filter": "Filtr",
-        "trySendRequestAgain": "Opětovné odeslání žádosti"
+        "filter": "Filtr"
     },
     "boolFilters": {
         "unexported": "Neexportované"

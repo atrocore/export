@@ -93,7 +93,8 @@
     },
     "actions": {
         "cancelExportJob": "Cancelar",
-        "tryAgainExportJob": "Exportar de nuevo"
+        "tryAgainExportJob": "Exportar de nuevo",
+        "trySendRequestAgain": "Reenviar solicitud"
     },
     "messages": {
         "confirmTemplateGeneration": "¿Está seguro de que quiere generar Plantilla?",

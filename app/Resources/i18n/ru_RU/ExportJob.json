@@ -31,6 +31,7 @@
         "xmlValidationFailed": "Проверка XML Schema не удалась:"
     },
     "actions": {
-        "tryAgainExportJob": "Повторить попытку"
+        "tryAgainExportJob": "Повторить попытку",
+        "trySendRequestAgain": "Повторная отправка запроса"
     }
 }

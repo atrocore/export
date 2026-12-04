@@ -32,8 +32,7 @@
     "removeAllItems": "Remove all",
     "exportErrorDuring24Hours": "Export Feeds/Executions Error during 24 Hours",
     "exportErrorDuring7Days": "Export Feeds/Executions Error during 7 days",
-    "exportErrorDuring28Days": "Export Feeds/Executions Error during 28 days",
-    "trySendRequestAgain": "Resend Request"
+    "exportErrorDuring28Days": "Export Feeds/Executions Error during 28 days"
   },
   "boolFilters": {
     "unexported": "Unexported"
