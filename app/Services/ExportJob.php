@@ -47,6 +47,14 @@ class ExportJob extends Base
 
         $entity->setAvailableAction('cancelExportJob', in_array($entity->get('state'), ['Pending', 'Running']) && $canEdit);
         $entity->setAvailableAction('tryAgainExportJob', in_array($entity->get('state'), ['Failed', 'Canceled']) && $canEdit);
+        $entity->setAvailableAction(
+            'trySendRequestAgain',
+            $entityFrom->get('type') === 'http'
+            && in_array($entity->get('state'), ['Failed', 'Canceled'])
+            && $canEdit
+            && !empty($entity->get('fileId'))
+            && !empty($entity->get('requestUrl'))
+        );
     }
 
     public function cancel(string $id): bool
