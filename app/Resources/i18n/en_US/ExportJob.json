@@ -28,7 +28,8 @@
     "onlyExportFailed28Days": "Only Export Jobs that failed during last 28 days"
   },
   "actions": {
-    "tryAgainExportJob": "Export again"
+    "tryAgainExportJob": "Export again",
+    "trySendRequestAgain": "Resend Request"
   },
   "messages": {
     "xmlValidationFailed": "XML Schema validation failed:"

@@ -31,6 +31,7 @@
     "xmlValidationFailed": "Помилка перевірки схеми XML:"
   },
   "actions": {
-    "tryAgainExportJob": "Повторити спробу"
+    "tryAgainExportJob": "Повторити спробу",
+    "trySendRequestAgain": "Повторний запит"
   }
 }

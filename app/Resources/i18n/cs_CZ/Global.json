@@ -5,7 +5,9 @@
         "ExportJob": "Provedení exportu",
         "ActionTypeExport": "Akce: Exportní kanál",
         "ActionTypeReExportFailedJob": "Akce: Znovu exportovat neúspěšnou úlohu",
-        "ExportFeedTypeSimple": "Exportní kanál: Soubor"
+        "ExportFeedTypeSimple": "Exportní kanál: Soubor",
+        "ExportHttpHeader": "Záhlaví",
+        "ExportHttpValidator": "Export Http Validátor"
     },
     "scopeNamesPlural": {
         "ExportFeed": "Exportní kanály",
@@ -13,7 +15,9 @@
         "ExportJob": "Provádění exportu",
         "ActionTypeExport": "Akce: Exportní kanál",
         "ActionTypeReExportFailedJob": "Akce: Znovu exportovat neúspěšnou úlohu",
-        "ExportFeedTypeSimple": "Exportní feed: soubory"
+        "ExportFeedTypeSimple": "Exportní feed: soubory",
+        "ExportHttpHeader": "Záhlaví",
+        "ExportHttpValidator": "Validátory exportu Http"
     },
     "labels": {
         "Generate": "Generovat",

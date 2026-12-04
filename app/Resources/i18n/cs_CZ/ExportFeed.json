@@ -41,7 +41,13 @@
         "useQuoteForAll": "Pro všechny hodnoty použijte uvozovky",
         "files": "Soubory",
         "numberOfHeaders": "Počet záhlaví",
-        "contentLanguage": "Jazyk obsahu"
+        "contentLanguage": "Jazyk obsahu",
+        "exportHttpHeaders": "Záhlaví",
+        "httpUrl": "URL",
+        "httpMethod": "Metoda",
+        "processResponse": "Import Feed pro zpracování odpovědí",
+        "processResponseFormatter": "Formátovač importních příloh Feed",
+        "exportHttpValidator": "Validátor odpovědí"
     },
     "options": {
         "fileType": {
@@ -52,7 +58,8 @@
             "sql": "SQL"
         },
         "type": {
-            "simple": "Soubor"
+            "simple": "Soubor",
+            "http": "Požadavek HTTP"
         }
     },
     "labels": {
@@ -81,11 +88,13 @@
         "DynamicExport": "Dynamický export",
         "selectAllLanguages": "Vybrat (všechny jazyky)",
         "exportParameters": "Parametry exportu",
-        "contentLanguage": "Jazyk obsahu"
+        "contentLanguage": "Jazyk obsahu",
+        "http": "Požadavek HTTP"
     },
     "actions": {
         "cancelExportJob": "Zrušit",
-        "tryAgainExportJob": "Znovu exportovat"
+        "tryAgainExportJob": "Znovu exportovat",
+        "trySendRequestAgain": "Opětovné odeslání žádosti"
     },
     "messages": {
         "confirmTemplateGeneration": "Jste si jisti, že chcete generovat šablonu?",
@@ -124,7 +133,9 @@
         "exportByMaxDepth": "Určuje maximální hloubku vztahů v poli konfigurátoru \"Pole souvisejících entit\".",
         "useQuoteForAll": "Všechny hodnoty v exportovaném souboru budou uzavřeny v uvozovkách.",
         "limit": "Vyšší částka znamená, že je třeba provést méně úloh na pozadí.",
-        "separateJob": "Systém vygeneruje pro každou exportní úlohu samostatný exportní soubor."
+        "separateJob": "Systém vygeneruje pro každou exportní úlohu samostatný exportní soubor.",
+        "httpUrl": "Můžete použít syntaxi pro <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a> template engine.",
+        "exportHttpTwigBody": "Můžete použít syntaxi pro <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a> template engine."
     },
     "boolFilters": {
         "onlyExportFailed24Hours": "Pouze exportní kanály, které selhaly během posledních 24 hodin",
@@ -140,5 +151,8 @@
             "filename": "Výchozí název souboru generovaný systémem",
             "interation": "Číslo iterace úlohy"
         }
+    },
+    "links": {
+        "exportHttpHeaders": "Záhlaví"
     }
 }

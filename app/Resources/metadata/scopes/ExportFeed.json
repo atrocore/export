@@ -14,7 +14,8 @@
   "isActiveUnavailable": true,
   "importable": true,
   "duplicatableRelations": [
-    "configuratorItems"
+    "configuratorItems",
+    "exportHttpHeaders"
   ],
   "enabledCopyConfigurations": true,
   "disabledFieldsForCopyConfigurations": [
@@ -24,5 +25,8 @@
   ],
   "hideFieldTypeFilters": true,
   "selectionDisabled": true,
-  "valueLockDisabled": true
+  "valueLockDisabled": true,
+  "connectionTypes": {
+    "http": []
+  }
 }

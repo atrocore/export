@@ -41,7 +41,13 @@
         "locale": "Локаль",
         "files": "Файли",
         "numberOfHeaders": "Кількість заголовків",
-        "contentLanguage": "Мова вмісту"
+        "contentLanguage": "Мова вмісту",
+        "exportHttpHeaders": "Заголовок",
+        "httpUrl": "URL",
+        "httpMethod": "Метод",
+        "processResponse": "Імпортувати стрічку для обробки відповідей",
+        "processResponseFormatter": "Імпорт формату вкладення стрічки",
+        "exportHttpValidator": "Валідатор відповідей"
     },
     "labels": {
         "generateTemplate": "Згенерувати шаблон",
@@ -69,11 +75,13 @@
         "DynamicExport": "Динамічний експорт",
         "selectAllLanguages": "Вибрати (усі мови)",
         "exportParameters": "Параметри експорту",
-        "contentLanguage": "Мова вмісту"
+        "contentLanguage": "Мова вмісту",
+        "http": "HTTP Запит"
     },
     "actions": {
         "cancelExportJob": "Скасувати",
-        "tryAgainExportJob": "Повторити спробу"
+        "tryAgainExportJob": "Повторити спробу",
+        "trySendRequestAgain": "Повторний запит"
     },
     "messages": {
         "confirmTemplateGeneration": "Ви впевнені, що хочете згенерувати шаблон?",
@@ -112,7 +120,9 @@
         "exportByMaxDepth": "Задає максимальну глибину зв'язків у полі конфігуратора \"Пов'язані поля сутностей\"",
         "useQuoteForAll": "Всі значення в експортованому файлі будуть взяті в лапки",
         "limit": "Більша кількість означає, що потрібно виконати менше фонових завдань.",
-        "separateJob": "Система створить окремий файл експорту для кожного завдання експорту."
+        "separateJob": "Система створить окремий файл експорту для кожного завдання експорту.",
+        "httpUrl": "Ви можете використовувати синтаксис шаблонізатора <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a>.",
+        "exportHttpTwigBody": "Ви можете використовувати синтаксис шаблонізатора <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a>."
     },
     "boolFilters": {
         "onlyExportFailed24Hours": "Eкспортний фід , які зазнали невдачі протягом останніх 24 годин",
@@ -138,7 +148,11 @@
             "sql": "SQL"
         },
         "type": {
-            "simple": "Файл"
+            "simple": "Файл",
+            "http": "HTTP Запит"
         }
+    },
+    "links": {
+        "exportHttpHeaders": "Заголовок"
     }
 }

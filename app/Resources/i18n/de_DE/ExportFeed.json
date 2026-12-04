@@ -41,7 +41,13 @@
         "maxWorkers": "Maximale Worker-Anzahl",
         "locale": "Gebietsschema",
         "numberOfHeaders": "Anzahl der Kopfzeilen",
-        "contentLanguage": "Inhaltssprache"
+        "contentLanguage": "Inhaltssprache",
+        "exportHttpHeaders": "Headers",
+        "httpUrl": "URL",
+        "httpMethod": "Methode",
+        "processResponse": "Import Feed for response processing",
+        "processResponseFormatter": "Import Feed attachment formatter",
+        "exportHttpValidator": "Antwortvalidator"
     },
     "labels": {
         "generateTemplate": "Vorlage generieren",
@@ -69,11 +75,13 @@
         "DynamicExport": "Dynamischer Export",
         "selectAllLanguages": "Auswählen (alle Sprachen)",
         "exportParameters": "Exportparameter",
-        "contentLanguage": "Inhaltssprache"
+        "contentLanguage": "Inhaltssprache",
+        "http": "HTTP Anfrage"
     },
     "actions": {
         "cancelExportJob": "Abbrechen",
-        "tryAgainExportJob": "Erneut exportieren"
+        "tryAgainExportJob": "Erneut exportieren",
+        "trySendRequestAgain": "Anfrage erneut senden"
     },
     "messages": {
         "confirmTemplateGeneration": "Sind Sie sicher, dass Sie eine Vorlage erstellen wollen?",
@@ -112,7 +120,9 @@
         "exportByMaxDepth": "Gibt die maximale Tiefe der Beziehungen im Konfiguratorfeld \"Verwandte Entitätsfelder\" an",
         "useQuoteForAll": "Alle Werte in der exportierten Datei werden in Anführungszeichen gesetzt",
         "limit": "Ein höherer Wert bedeutet, dass weniger Hintergrundaufgaben ausgeführt werden müssen.",
-        "separateJob": "Das System erstellt für jeden Exportauftrag eine separate Exportdatei."
+        "separateJob": "Das System erstellt für jeden Exportauftrag eine separate Exportdatei.",
+        "httpUrl": "Sie können die Syntax von <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig-Template-Engine</a> verwenden.",
+        "exportHttpTwigBody": "Sie können die Syntax von <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig-Template-Engine</a> verwenden."
     },
     "boolFilters": {
         "onlyExportFailed24Hours": "Nur Export-Feeds, die in den letzten 24 Stunden fehlgeschlagen sind",
@@ -128,7 +138,8 @@
             "xml": "XML"
         },
         "type": {
-            "simple": "Datei"
+            "simple": "Datei",
+            "http": "HTTP Anfrage"
         }
     },
     "twigVariables": {
@@ -140,5 +151,8 @@
             "filename": "Der vom System generierte Standard-Dateiname",
             "interation": "Job-Iterationsnummer"
         }
+    },
+    "links": {
+        "exportHttpHeaders": "Headers"
     }
 }

@@ -5,7 +5,9 @@
         "ExportJob": "Realizacja eksportu",
         "ActionTypeExport": "Akcja: Eksportuj kanał",
         "ActionTypeReExportFailedJob": "Akcja: Ponów nieudane zadanie eksportu",
-        "ExportFeedTypeSimple": "Kanał eksportu: Plik"
+        "ExportFeedTypeSimple": "Kanał eksportu: Plik",
+        "ExportHttpHeader": "Nagłówek",
+        "ExportHttpValidator": "Export Http Validator"
     },
     "scopeNamesPlural": {
         "ExportFeed": "Eksportuj kanały",
@@ -13,7 +15,9 @@
         "ExportJob": "Wykonanie eksportu",
         "ActionTypeExport": "Akcja: Eksportuj kanał",
         "ActionTypeReExportFailedJob": "Akcja: Ponów nieudane zadanie eksportu",
-        "ExportFeedTypeSimple": "Plik kanału eksportu"
+        "ExportFeedTypeSimple": "Plik kanału eksportu",
+        "ExportHttpHeader": "Nagłówki",
+        "ExportHttpValidator": "Walidatory eksportu http"
     },
     "labels": {
         "Generate": "Generuj",

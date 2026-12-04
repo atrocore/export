@@ -31,6 +31,7 @@
     "xmlValidationFailed": "Validierung des XML-Schemas fehlgeschlagen:"
   },
   "actions": {
-    "tryAgainExportJob": "Erneut exportieren"
+    "tryAgainExportJob": "Erneut exportieren",
+    "trySendRequestAgain": "Anfrage erneut senden"
   }
 }
