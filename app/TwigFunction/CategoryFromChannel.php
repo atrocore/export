@@ -20,7 +20,7 @@ class CategoryFromChannel extends AbstractTwigFunction
 {
     public function run($category, $channelId): bool
     {
-        if (empty($category) || !($category instanceof Category) || empty($channelId)) {
+        if (!($category instanceof Category) || empty($channelId)) {
             return false;
         }
 

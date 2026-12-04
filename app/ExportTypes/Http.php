@@ -108,8 +108,7 @@ class Http extends Simple
         if ((!empty($output) || !empty($responseHeaders)) && !empty($importFeed = $httpFeed?->get('processResponse'))) {
             $attachmentData = new \stdClass();
 
-            $nameParts = $attachment->get('name');
-            $nameParts = explode('.', $nameParts);
+            $nameParts = explode('.', $attachment->get('name'));
             array_pop($nameParts);
 
             $attachmentContents = $output;
@@ -167,7 +166,6 @@ class Http extends Simple
         return $attachment;
     }
 
-
     protected function shouldLoadEntities(ExportFeed $exportFeed): bool
     {
         $httpUrl = (string)$this->data['feed']['httpUrl'];
@@ -208,5 +206,4 @@ class Http extends Simple
 
         return $this->container->get('connectionFactory')->createById($connectionId);
     }
-
 }

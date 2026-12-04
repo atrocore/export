@@ -14,7 +14,7 @@ Espo.define('export:views/export-feed/record/panels/headers', 'views/record/pane
         afterRender() {
             Dep.prototype.afterRender.call(this);
 
-            if (!['http'].includes(this.model.get('type'))) {
+            if (this.model.get('type') !== 'http') {
                 this.$el.parent().hide();
             }
         },

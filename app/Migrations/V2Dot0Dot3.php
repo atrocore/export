@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Export\Migrations;
 
 use Atro\Core\Migration\Base;
-use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Schema\Schema;
 
 class V2Dot0Dot3 extends Base
@@ -159,36 +158,8 @@ class V2Dot0Dot3 extends Base
                 continue;
             }
 
-            $value = $data[$field];
-            $parameterType = ParameterType::STRING;
-
-            switch ($options['type']) {
-                case 'boolean':
-                    $value = !empty($value);
-                    $parameterType = ParameterType::BOOLEAN;
-                    break;
-                case 'integer':
-                    if ($value === '') {
-                        continue 2;
-                    }
-                    $value = (int)$value;
-                    $parameterType = ParameterType::INTEGER;
-                    break;
-                case 'float':
-                    if ($value === '') {
-                        continue 2;
-                    }
-                    $value = (string)(float)$value;
-                    break;
-                case 'jsonArray':
-                    $value = json_encode($value);
-                    break;
-                default:
-                    $value = is_scalar($value) ? (string)$value : json_encode($value);
-            }
-
             $qb->setValue($conn->quoteIdentifier($options[0]), ":$field");
-            $qb->setParameter($field, $value, $parameterType);
+            $qb->setParameter($field, (string)$data[$field]);
         }
 
         $qb->executeStatement();
