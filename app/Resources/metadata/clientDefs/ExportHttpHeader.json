@@ -1,0 +1,6 @@
+{
+  "controller": "controllers/record",
+  "modalViews": {
+    "edit": "export:views/export-http-header/modals/edit"
+  }
+}

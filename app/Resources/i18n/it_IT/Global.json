@@ -5,7 +5,9 @@
         "ExportJob": "Esecuzione dell'esportazione",
         "ActionTypeExport": "Azione: Esportazione di mangimi",
         "ActionTypeReExportFailedJob": "Azione: Riesporta lavoro non riuscito",
-        "ExportFeedTypeSimple": "Feed di esportazione: File"
+        "ExportFeedTypeSimple": "Feed di esportazione: File",
+        "ExportHttpHeader": "Intestazione",
+        "ExportHttpValidator": "Esportazione del validatore Http"
     },
     "scopeNamesPlural": {
         "ExportFeed": "Esportazione di feed",
@@ -13,7 +15,9 @@
         "ExportJob": "Esecuzioni di esportazione",
         "ActionTypeExport": "Azione: Esportazione di mangimi",
         "ActionTypeReExportFailedJob": "Azione: Riesporta lavoro non riuscito",
-        "ExportFeedTypeSimple": "Feed di esportazione: file"
+        "ExportFeedTypeSimple": "Feed di esportazione: file",
+        "ExportHttpHeader": "Intestazioni",
+        "ExportHttpValidator": "Esportazione di validatori Http"
     },
     "labels": {
         "removeAllItems": "Rimuovi tutto",

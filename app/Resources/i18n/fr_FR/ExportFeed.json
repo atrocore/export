@@ -41,7 +41,13 @@
         "folder": "Dossier",
         "files": "Fichiers",
         "numberOfHeaders": "Nombre d’en-têtes",
-        "contentLanguage": "Langue du contenu"
+        "contentLanguage": "Langue du contenu",
+        "exportHttpHeaders": "En-têtes",
+        "httpUrl": "URL",
+        "httpMethod": "Méthode",
+        "processResponse": "Flux d'import pour le traitement des réponses",
+        "processResponseFormatter": "Formateur de Fichier joints",
+        "exportHttpValidator": "Validateur de réponse"
     },
     "options": {
         "fileType": {
@@ -52,7 +58,8 @@
             "sql": "SQL"
         },
         "type": {
-            "simple": "Fichier"
+            "simple": "Fichier",
+            "http": "Requête HTTP"
         }
     },
     "labels": {
@@ -81,11 +88,13 @@
         "DynamicExport": "Export dynamique",
         "selectAllLanguages": "Sélectionner (toutes les langues)",
         "exportParameters": "Paramètres d’export",
-        "contentLanguage": "Langue du contenu"
+        "contentLanguage": "Langue du contenu",
+        "http": "Requête HTTP"
     },
     "actions": {
         "cancelExportJob": "Annuler",
-        "tryAgainExportJob": "Exporter à nouveau"
+        "tryAgainExportJob": "Exporter à nouveau",
+        "trySendRequestAgain": "Renvoyer la requête"
     },
     "messages": {
         "confirmTemplateGeneration": "Êtes-vous sûr de vouloir générer des gabarits ?",
@@ -124,7 +133,9 @@
         "maxWorkers": "Cela détermine le nombre de workers qui peuvent exécuter cet flux d'exportation en parallèle.",
         "useQuoteForAll": "Toutes les valeurs du fichier exporté seront placées entre guillemets",
         "limit": "Un montant plus élevé signifie que moins de tâches d'arrière-plan doivent être exécutées.",
-        "separateJob": "Le système génère un fichier d'exportation distinct pour chaque tâche d'exportation."
+        "separateJob": "Le système génère un fichier d'exportation distinct pour chaque tâche d'exportation.",
+        "httpUrl": "Vous pouvez utiliser la syntaxe du moteur de template <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a> .",
+        "exportHttpTwigBody": "Vous pouvez utiliser la syntaxe du moteur de template <a href=\"https://twig.symfony.com\" target=\"_blank\">Twig</a> ."
     },
     "boolFilters": {
         "onlyExportFailed24Hours": "Les échecs des dernières 24 heures",
@@ -140,5 +151,8 @@
             "filename": "Nom de fichier par défaut généré par le système",
             "interation": "Numéro d'itération de la tâche"
         }
+    },
+    "links": {
+        "exportHttpHeaders": "En-têtes"
     }
 }

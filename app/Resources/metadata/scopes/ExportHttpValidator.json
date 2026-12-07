@@ -1,0 +1,18 @@
+{
+  "entity": false,
+  "layouts": false,
+  "tab": false,
+  "acl": true,
+  "customizable": false,
+  "importable": false,
+  "notifications": false,
+  "stream": false,
+  "disabled": false,
+  "type": "Base",
+  "module": "Export",
+  "object": true,
+  "hasAssignedUser": false,
+  "hasTeam": false,
+  "hasOwner": false,
+  "emHidden": true
+}

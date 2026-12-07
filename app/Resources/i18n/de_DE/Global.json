@@ -5,7 +5,9 @@
         "ExportJob": "Exportausführung",
         "ActionTypeExport": "Aktion: Export-Feed",
         "ActionTypeReExportFailedJob": "Aktion: Fehlgeschlagenen Export erneut ausführen",
-        "ExportFeedTypeSimple": "Export-Feed: Datei"
+        "ExportFeedTypeSimple": "Export-Feed: Datei",
+        "ExportHttpHeader": "Header",
+        "ExportHttpValidator": "Export Http Validator"
     },
     "scopeNamesPlural": {
         "ExportFeed": "Export Feeds",
@@ -13,7 +15,9 @@
         "ExportJob": "Exportausführungen",
         "ActionTypeExport": "Aktion: Export-Feed",
         "ActionTypeReExportFailedJob": "Aktion: Fehlgeschlagenen Export erneut ausführen",
-        "ExportFeedTypeSimple": "Export-Feed: Datei"
+        "ExportFeedTypeSimple": "Export-Feed: Datei",
+        "ExportHttpHeader": "Headers",
+        "ExportHttpValidator": "Export Http Validators"
     },
     "labels": {
         "Generate": "Generieren",

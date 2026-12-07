@@ -5,7 +5,10 @@
     "ExportJob": "Export Execution",
     "ActionTypeExport": "Action: Export Feed",
     "ActionTypeReExportFailedJob": "Action: Re-export failed job",
-    "ExportFeedTypeSimple": "Export Feed: File"
+    "ExportFeedTypeSimple": "Export Feed: File",
+    "ExportHttpHeader": "Header",
+    "ExportHttpValidator": "Export Http Validator",
+    "ExportFeedTypeHttp": "Export Feed: HTTP Request"
   },
   "scopeNamesPlural": {
     "ExportFeed": "Export Feeds",
@@ -13,7 +16,9 @@
     "ExportJob": "Export Executions",
     "ActionTypeExport": "Action: Export Feed",
     "ActionTypeReExportFailedJob": "Action: Re-export failed job",
-    "ExportFeedTypeSimple": "Export Feed: File"
+    "ExportFeedTypeSimple": "Export Feed: File",
+    "ExportHttpHeader": "Headers",
+    "ExportHttpValidator": "Export Http Validators"
   },
   "labels": {
     "Generate": "Generate",
@@ -54,6 +59,7 @@
   "subtypeDescriptions": {
     "ActionTypeExport": "Runs an export feed.",
     "ActionTypeReExportFailedJob": "Runs a failed export job again.",
-    "ExportFeedTypeSimple": "Exports data to a file that can be downloaded."
+    "ExportFeedTypeSimple": "Exports data to a file that can be downloaded.",
+    "ExportFeedTypeHttp": "Sends the exported data to an HTTP endpoint: any REST or SOAP API call, or a webhook."
   }
 }

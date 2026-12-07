@@ -31,6 +31,7 @@
     "xmlValidationFailed": "Walidacja schematu XML nie powiodła się:"
   },
   "actions": {
-    "tryAgainExportJob": "Eksportuj ponownie"
+    "tryAgainExportJob": "Eksportuj ponownie",
+    "trySendRequestAgain": "Proszę wysłać ponownie żądanie"
   }
 }

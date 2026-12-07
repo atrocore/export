@@ -31,6 +31,7 @@
     "xmlValidationFailed": "Falló la validación del esquema XML:"
   },
   "actions": {
-    "tryAgainExportJob": "Exportar de nuevo"
+    "tryAgainExportJob": "Exportar de nuevo",
+    "trySendRequestAgain": "Reenviar solicitud"
   }
 }

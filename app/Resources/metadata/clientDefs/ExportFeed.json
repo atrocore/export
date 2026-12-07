@@ -72,6 +72,10 @@
           "url": "ExportJob/{{id}}/exportAgain",
           "refresh": false,
           "sortOrder": 10
+        },
+        "trySendRequestAgain": {
+          "url": "ExportJob/{{id}}/resendRequest",
+          "sortOrder": 5
         }
       },
       "layout": "listInExportFeed",
@@ -96,6 +100,17 @@
           "disabled": true
         },
         "reupload": {
+          "disabled": true
+        }
+      }
+    },
+    "exportHttpHeaders": {
+      "select": false,
+      "actions": {
+        "unlinkRelated": {
+          "disabled": true
+        },
+        "quickView": {
           "disabled": true
         }
       }

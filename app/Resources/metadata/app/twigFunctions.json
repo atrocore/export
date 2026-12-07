@@ -11,5 +11,8 @@
   },
   "getSharedUrl": {
     "handler": "\\Export\\TwigFunction\\GetSharedUrl"
+  },
+  "isCategoryFromChannel": {
+    "handler": "\\Export\\TwigFunction\\CategoryFromChannel"
   }
 }

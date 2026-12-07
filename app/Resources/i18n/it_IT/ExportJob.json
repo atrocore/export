@@ -31,6 +31,7 @@
     "xmlValidationFailed": "La convalida di XML Schema non è riuscita:"
   },
   "actions": {
-    "tryAgainExportJob": "Esporti di nuovo"
+    "tryAgainExportJob": "Esporti di nuovo",
+    "trySendRequestAgain": "Invia di nuovo la richiesta"
   }
 }

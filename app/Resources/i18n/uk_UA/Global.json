@@ -5,7 +5,9 @@
         "ExportConfiguratorItem": "Конфігуратор",
         "ActionTypeExport": "Дія: Експортний фід",
         "ActionTypeReExportFailedJob": "Дія: Повторити невдалий експорт",
-        "ExportFeedTypeSimple": "Фід експорту: файл"
+        "ExportFeedTypeSimple": "Фід експорту: файл",
+        "ExportHttpHeader": "Заголовок",
+        "ExportHttpValidator": "Експорт Http валідатора"
     },
     "scopeNamesPlural": {
         "ExportFeed": "Експортний фіди",
@@ -13,7 +15,9 @@
         "ExportConfiguratorItem": "Конфігуратор",
         "ActionTypeExport": "Дія: Експортний фід",
         "ActionTypeReExportFailedJob": "Дія: Повторити невдалий експорт",
-        "ExportFeedTypeSimple": "Фід експорту: файл"
+        "ExportFeedTypeSimple": "Фід експорту: файл",
+        "ExportHttpValidator": "Експорт Http валідаторів",
+        "ExportHttpHeader": "Заголовок"
     },
     "labels": {
         "Generate": "Згенерувати",

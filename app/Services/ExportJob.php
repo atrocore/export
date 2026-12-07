@@ -21,7 +21,7 @@ use Espo\ORM\Entity as OrmEntity;
 
 class ExportJob extends Base
 {
-    protected $mandatorySelectAttributeList = ['exportFeedId', 'exportFeedName', 'state', 'stateMessage', 'data'];
+    protected $mandatorySelectAttributeList = ['exportFeedId', 'exportFeedName', 'state', 'stateMessage', 'data', 'fileId', 'requestUrl'];
 
     public function prepareEntityForOutput(Entity $entity)
     {
@@ -34,19 +34,20 @@ class ExportJob extends Base
         }
     }
 
-    public function putAclMetaForLink(OrmEntity $entityFrom, string $link, OrmEntity $entity): void
+    public function putAclMeta(OrmEntity $entity): void
     {
-        if ($entityFrom->getEntityName() !== 'ExportFeed' || $link !== 'exportJobs') {
-            parent::putAclMetaForLink($entityFrom, $link, $entity);
-            return;
-        }
-
-        parent::putAclMetaForLink($entityFrom, $link, $entity);
+        parent::putAclMeta($entity);
 
         $canEdit = $this->getUser()->isAdmin() || $this->getAcl()->check($entity, 'edit');
+        $state = $entity->get('state');
 
-        $entity->setAvailableAction('cancelExportJob', in_array($entity->get('state'), ['Pending', 'Running']) && $canEdit);
-        $entity->setAvailableAction('tryAgainExportJob', in_array($entity->get('state'), ['Failed', 'Canceled']) && $canEdit);
+        $entity->setAvailableAction('cancelExportJob', in_array($state, ['Pending', 'Running']) && $canEdit);
+        $entity->setAvailableAction('tryAgainExportJob', in_array($state, ['Failed', 'Canceled']) && $canEdit);
+        // only the jobs of the HTTP request export feeds have a request URL
+        $entity->setAvailableAction(
+            'trySendRequestAgain',
+            in_array($state, ['Failed', 'Canceled']) && $canEdit && !empty($entity->get('fileId')) && !empty($entity->get('requestUrl'))
+        );
     }
 
     public function cancel(string $id): bool
@@ -95,10 +96,13 @@ class ExportJob extends Base
 
     public function resendRequest(string $id): bool
     {
-        $entity     = $this->getRepository()->get($id);
-        $exportFeed = $this->getEntityManager()->getEntity('ExportFeed', $entity->get('exportFeedId'));
+        $entity = $this->getRepository()->get($id);
+        if (empty($entity)) {
+            throw new NotFound();
+        }
 
-        if (empty($entity) || empty($exportFeed)) {
+        $exportFeed = $this->getEntityManager()->getEntity('ExportFeed', $entity->get('exportFeedId'));
+        if (empty($exportFeed)) {
             throw new NotFound();
         }
 
@@ -106,7 +110,7 @@ class ExportJob extends Base
             throw new Forbidden();
         }
 
-        if ($exportFeed->get('type') !== 'httpPro') {
+        if ($exportFeed->get('type') !== 'http') {
             return false;
         }
 
