@@ -24,9 +24,6 @@ abstract class AbstractTwigFunction extends \Atro\Core\Twig\AbstractTwigFunction
         return $this->getTemplateData('feedData') ?? [];
     }
 
-    /**
-     * The headers of the HTTP request of the export feed, as "Name: value" lines.
-     */
     protected function getHeaders(): array
     {
         $feed = $this->getFeedData();
@@ -41,10 +38,6 @@ abstract class AbstractTwigFunction extends \Atro\Core\Twig\AbstractTwigFunction
         return $headers;
     }
 
-    /**
-     * Returns the connection of the given ID, whatever its type is. Without an ID, the plain HTTP connection is
-     * returned for an export feed of the type "http".
-     */
     protected function createConnection(?string $connectionId = null): ConnectionInterface
     {
         if (empty($connectionId)) {

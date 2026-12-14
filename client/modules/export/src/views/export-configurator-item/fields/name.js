@@ -189,10 +189,6 @@ Espo.define('export:views/export-configurator-item/fields/name', 'views/fields/e
             return translations.join(', ');
         },
 
-        /**
-         * A virtual field - a value a module gives a record on request - is not a field of the entity, it has its label
-         * in its defs.
-         */
         translateField(field, entity) {
             const virtualFieldDefs = this.getVirtualFieldDefs(field, entity);
             if (virtualFieldDefs) {
@@ -202,10 +198,6 @@ Espo.define('export:views/export-configurator-item/fields/name', 'views/fields/e
             return this.translate(field, 'fields', entity);
         },
 
-        /**
-         * The defs of the field of a subtype the item exports, named "<Subtype>_<field>", as the server gives them with
-         * the names of the subtype and of its field. Null for any other field.
-         */
         getSubtypeFieldDefs() {
             const fieldDefs = this.model.get('fieldDefs');
             if (!fieldDefs || !fieldDefs.subtype || fieldDefs.name !== this.model.get('name')) {
@@ -252,7 +244,6 @@ Espo.define('export:views/export-configurator-item/fields/name', 'views/fields/e
                     }
                 }
 
-                // a field of a subtype is added by its own action, so only the one of the item is listed
                 const subtypeFieldDefs = this.getSubtypeFieldDefs();
                 if (subtypeFieldDefs) {
                     result[subtypeFieldDefs.name] = subtypeFieldDefs;

@@ -20,9 +20,6 @@ use Export\Repositories\ExportFeed;
 
 class Metadata extends AbstractMetadataListener
 {
-    /**
-     * The fields of the export feed are changed before the subtypes get them.
-     */
     public function loadData(Event $event): void
     {
         $data = $event->getArgument('data');
@@ -54,7 +51,6 @@ class Metadata extends AbstractMetadataListener
             ];
         }
 
-        // the response of the HTTP request of an export feed can be processed by an import feed
         if (!empty($data['entityDefs']['ImportFeed'])) {
             $data['entityDefs']['ExportFeedTypeHttp']['fields']['processResponse'] = [
                 'type' => 'link',
@@ -104,9 +100,6 @@ class Metadata extends AbstractMetadataListener
         $event->setArgument('data', $data);
     }
 
-    /**
-     * A record of an export feed is shown via its subtype record with the views and the panels of the export feed.
-     */
     protected function prepareSubtypeClientDefs(array &$data): void
     {
         $clientDefs = $data['clientDefs']['ExportFeed'] ?? [];
@@ -127,12 +120,6 @@ class Metadata extends AbstractMetadataListener
         }
     }
 
-    /**
-     * One headerText{k}/headerProperty{k} field pair per header row, for k = 1..(the largest
-     * "Number of Headers" configured on any ExportFeed) - see Export\Repositories\ExportFeed,
-     * which clears the metadata cache when a feed's value exceeds scopes.ExportFeed.maxNumberOfHeaders,
-     * so these fields get regenerated (with the new max) on the next request.
-     */
     protected function prepareHeaderFields(array &$data): void
     {
         $max = $this->computeMaxNumberOfHeaders();
@@ -155,8 +142,6 @@ class Metadata extends AbstractMetadataListener
                 'tooltip'               => true,
                 'view'                  => 'export:views/export-configurator-item/fields/header-text',
                 'conditionalProperties' => [
-                    // headerText{k} (the literal custom-text input) is only meaningful for 'custom' -
-                    // allAttributes items never allow 'custom' (see header-property.js), so hide it there.
                     'visible'  => [
                         'conditionGroup' => array_merge($visible['conditionGroup'], [
                             ['type' => 'notEquals', 'attribute' => 'type', 'value' => 'allAttributes'],

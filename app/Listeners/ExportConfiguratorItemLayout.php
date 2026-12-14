@@ -43,12 +43,6 @@ class ExportConfiguratorItemLayout extends AbstractLayoutListener
         $event->setArgument('result', $result);
     }
 
-    /**
-     * headerText1..headerTextN (see Export\Listeners\Metadata::prepareHeaderFields()) are not part
-     * of the static list.json - all of them, including headerText1, are added here so the
-     * relationship panel (export:views/export-feed/record/panels/configurator-items) always shows
-     * every configured header, whatever the feed's current numberOfHeaders is.
-     */
     public function list(Event $event): void
     {
         $result = $event->getArgument('result');

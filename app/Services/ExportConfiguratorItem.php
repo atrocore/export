@@ -143,7 +143,6 @@ class ExportConfiguratorItem extends Base
                     return $this->resolveAttributePropertyColumnName($entity->get('entityAttributeId'), $columnType, $localeId);
                 }
 
-                // a field of a subtype is a field of the subtype entity
                 $subtypeFieldDefs = $this->getSubtypeFieldDefs($entity->get('entity'), (string)$entity->get('name'));
                 if ($subtypeFieldDefs !== null) {
                     return $this->resolveEntityFieldPropertyColumnName($subtypeFieldDefs['subtype'], $subtypeFieldDefs['subtypeField'], $columnType);
@@ -153,14 +152,6 @@ class ExportConfiguratorItem extends Base
         }
     }
 
-    /**
-     * Resolves an arbitrary Attribute-entity property (anything beyond name/code) as header text.
-     * link/linkMultiple properties resolve to the foreign record's name(s), matching the default
-     * exportBy=['name'] behavior FieldConverters\LinkType/LinkMultipleType already use for exporting
-     * attribute VALUES of those types. The field actually read - the related record's "name" for
-     * link/linkMultiple, or $property itself otherwise - is localized to $localeId when it's
-     * multilang, the same way the main "Name" header source already is.
-     */
     protected function resolveAttributePropertyColumnName(string $attributeId, string $property, string $localeId): string
     {
         $attribute = $this->getEntityManager()->getEntity('Attribute', $attributeId);
@@ -190,11 +181,6 @@ class ExportConfiguratorItem extends Base
         return (string)$this->getLocalizedValue($attribute, $localeId, $property);
     }
 
-    /**
-     * Reads $fieldName off $entity, localized to $localeId when it's multilang there - falling
-     * back to the base (unlocalized) value when the localized one is empty, e.g. no translation
-     * was ever entered for that particular record.
-     */
     protected function getLocalizedValue(Entity $entity, string $localeId, string $fieldName)
     {
         $localizedFieldName = $this->resolveLocalizedFieldName($localeId, $entity->getEntityName(), $fieldName);
@@ -204,13 +190,6 @@ class ExportConfiguratorItem extends Base
         return empty($value) ? $entity->get($fieldName) : $value;
     }
 
-    /**
-     * Resolves the locale-specific column name (e.g. "nameBg") for $fieldName on $scope, when
-     * $localeId corresponds to a real, active input language and the field is itself multilang
-     * there - same naming convention the multilang field types use when generating those columns.
-     * Falls back to $fieldName unchanged otherwise (no matching/active language, or the field
-     * isn't multilang).
-     */
     protected function resolveLocalizedFieldName(string $localeId, string $scope, string $fieldName): string
     {
         if (empty($this->getMetadata()->get("entityDefs.$scope.fields.$fieldName.isMultilang"))) {
@@ -234,13 +213,6 @@ class ExportConfiguratorItem extends Base
         return $fieldName . ucfirst(Util::toCamelCase(strtolower($languageCode)));
     }
 
-    /**
-     * Resolves an arbitrary EntityField property (anything beyond name/code, e.g. type/pattern/
-     * default/defaultUnit/foreignCode) as header text for a plain Field item (no entityAttributeId).
-     * Reuses Atro\Repositories\EntityField's own item-preparation (via its generic get($id) with the
-     * "{entity}_{field}" composite id it expects) instead of re-deriving each property's resolution -
-     * e.g. foreignCode is computed there from the field's LINK defs, not its own field defs.
-     */
     protected function resolveEntityFieldPropertyColumnName(string $entityType, string $fieldName, string $property): string
     {
         $entityField = $this->getEntityManager()->getRepository('EntityField')->get("{$entityType}_{$fieldName}");
@@ -272,10 +244,6 @@ class ExportConfiguratorItem extends Base
         return $exportFeed->get('localeId');
     }
 
-    /**
-     * The defs of a virtual field of the entity - a value a module gives a record on request, not a field of the entity
-     * - described in scopes.<entity>.exportVirtualFields. Null for any other field.
-     */
     public function getVirtualFieldDefs(?string $entityName, string $field): ?array
     {
         if (empty($entityName) || $field === '' || $this->getMetadata()->get(['entityDefs', $entityName, 'fields', $field])) {
@@ -285,11 +253,6 @@ class ExportConfiguratorItem extends Base
         return $this->getMetadata()->get(['scopes', $entityName, 'exportVirtualFields', $field]);
     }
 
-    /**
-     * The defs of a field of a subtype exported on its supertype under the name "<Subtype>_<field>", with the names of
-     * the subtype and of its field in "subtype" and "subtypeField". Null for any other field, for an attribute of a field,
-     * e.g. "<Subtype>_<link>Id", and for a field that is not exported.
-     */
     public function getSubtypeFieldDefs(?string $entityName, string $field): ?array
     {
         if (empty($entityName) || $field === '') {

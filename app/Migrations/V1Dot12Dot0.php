@@ -83,8 +83,6 @@ class V1Dot12Dot0 extends Base
                 $data = [];
             }
 
-            // Already migrated (or never had the old flag to begin with) - skip, don't let a
-            // re-run of this migration stomp on a numberOfHeaders value set since.
             if (!array_key_exists('isFileHeaderRow', $data)) {
                 continue;
             }
@@ -104,11 +102,6 @@ class V1Dot12Dot0 extends Base
         }
     }
 
-    /**
-     * column/column_type ("header 1") become notStorable/dataField fields headerText1/
-     * headerProperty1, packed into the new `data` column (matching every other dataField-backed
-     * entity in this codebase, e.g. export_feed itself) instead of their own dedicated real columns.
-     */
     protected function migrateColumnToDataField(): void
     {
         $table = $this->getCurrentSchema()->getTable('export_configurator_item');
@@ -127,8 +120,6 @@ class V1Dot12Dot0 extends Base
             ->fetchAllAssociative();
 
         foreach ($items as $item) {
-            // allAttributes items can't use 'custom' (one label can't apply to every expanded
-            // attribute column - see export:views/export-configurator-item/fields/header-property.js)
             $headerProperty = $item['type'] === 'allAttributes' ? 'name' : ($item['column_type'] ?? 'custom');
 
             $data = [
@@ -146,15 +137,8 @@ class V1Dot12Dot0 extends Base
         }
     }
 
-    /**
-     * fileNameTemplate/exportStaticListLabel move from the custom virtual_fields column (a
-     * hand-rolled duplicate of the dataField mechanism - see Export\Entities\ExportConfiguratorItem)
-     * to plain notStorable/dataField fields, packed flat into the same `data` column as
-     * headerText1/headerProperty1 above.
-     */
     protected function migrateVirtualFieldsToDataField(): void
     {
-        // a re-run (or an install whose schema already dropped it) has nothing left to migrate
         if (!$this->getCurrentSchema()->getTable('export_configurator_item')->hasColumn('virtual_fields')) {
             return;
         }

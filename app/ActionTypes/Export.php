@@ -124,12 +124,10 @@ class Export extends AbstractAction
         if (property_exists($input, 'actionSetLinkerId')) {
             $payload['actionSetLinkerId'] = $input->actionSetLinkerId;
 
-            // lets the action set continue with the original selection once the export jobs are finished
             if (!empty($input->actionSetInitialInput)) {
                 $payload['actionSetInitialInput'] = $input->actionSetInitialInput;
             }
 
-            // the filter defined in the payload of the action wins, the selection of the set is only the default
             if (empty($payload['where'])) {
                 if (property_exists($input, 'where')) {
                     $payload['where'] = json_decode(json_encode($input->where), true);
@@ -142,7 +140,6 @@ class Export extends AbstractAction
         $service->runExport($exportFeed->get('id'), json_encode($payload));
 
         if (empty($payload['executeNow'])) {
-            // a job that creates the export jobs is waiting in the queue
             $this->markExecutionDone($execution);
 
             return ActionResultDTO::queued();
@@ -151,10 +148,6 @@ class Export extends AbstractAction
         return ActionResultDTO::done();
     }
 
-    /**
-     * The context of the execution that is available in the payload template, e.g. the workflow that triggered the action
-     * and the fields of the triggered record that were changed.
-     */
     protected function prepareInputTemplateData(\stdClass $input): array
     {
         $templateData = [];
@@ -178,9 +171,6 @@ class Export extends AbstractAction
         return $templateData;
     }
 
-    /**
-     * The workflow passes the relation data within the workflow data, other callers pass it directly.
-     */
     protected function getRelationData(\stdClass $input): array
     {
         if (!empty($input->_relationData)) {

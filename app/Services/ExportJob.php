@@ -43,7 +43,6 @@ class ExportJob extends Base
 
         $entity->setAvailableAction('cancelExportJob', in_array($state, ['Pending', 'Running']) && $canEdit);
         $entity->setAvailableAction('tryAgainExportJob', in_array($state, ['Failed', 'Canceled']) && $canEdit);
-        // only the jobs of the HTTP request export feeds have a request URL
         $entity->setAvailableAction(
             'trySendRequestAgain',
             in_array($state, ['Failed', 'Canceled']) && $canEdit && !empty($entity->get('fileId')) && !empty($entity->get('requestUrl'))

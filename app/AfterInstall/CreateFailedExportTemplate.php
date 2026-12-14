@@ -16,9 +16,6 @@ namespace Export\AfterInstall;
 use Atro\Core\ModuleManager\AfterInstallInterface;
 use Atro\Core\Templates\Repositories\ReferenceData;
 
-/**
- * Creates the email template that lists the failed export executions.
- */
 class CreateFailedExportTemplate implements AfterInstallInterface
 {
     public static function getSortOrder(): int

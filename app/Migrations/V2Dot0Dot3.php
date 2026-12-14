@@ -18,9 +18,6 @@ use Doctrine\DBAL\Schema\Schema;
 
 class V2Dot0Dot3 extends Base
 {
-    /**
-     * The value of the type of the HTTP request export feeds before they became the subtype ExportFeedTypeHttp.
-     */
     protected const OLD_TYPE = 'httpPro';
 
     public function getMigrationDateTime(): ?\DateTime
@@ -34,10 +31,6 @@ class V2Dot0Dot3 extends Base
         $this->migrateExportFeed();
     }
 
-    /**
-     * The tables of the headers and of the response validators of the HTTP request export feeds. They exist when the
-     * module Export HTTP was installed.
-     */
     protected function createEntityTables(): void
     {
         $fromSchema = $this->getCurrentSchema();
@@ -57,10 +50,6 @@ class V2Dot0Dot3 extends Base
         }
     }
 
-    /**
-     * A table of an entity of the type Base: the system fields, the given fields and an index on the name, on the
-     * system links and on the given links.
-     */
     protected function createEntityTable(Schema $schema, string $tableName, array $columns, array $linkColumns = []): void
     {
         if ($schema->hasTable($tableName)) {
@@ -85,11 +74,6 @@ class V2Dot0Dot3 extends Base
         }
     }
 
-    /**
-     * The HTTP request export feeds are a subtype of ExportFeed now, their type is "http" instead of "httpPro": the
-     * connection, the settings of the request, the response validator and the processing of the response are moved to
-     * the table of the subtype.
-     */
     protected function migrateExportFeed(): void
     {
         $columns = [
@@ -133,10 +117,6 @@ class V2Dot0Dot3 extends Base
             ->executeStatement();
     }
 
-    /**
-     * The settings of an export feed type: a setting was stored in a column of the export feed table or in the
-     * "feedFields" of the "data" field.
-     */
     protected function getFeedSettings(array $record, array $columns): array
     {
         $data = @json_decode((string)($record['data'] ?? ''), true);
@@ -150,10 +130,6 @@ class V2Dot0Dot3 extends Base
         return $settings;
     }
 
-    /**
-     * The table of a subtype: the id of the supertype record, which links the subtype record to it and removes it
-     * together with it, the columns of the subtype fields.
-     */
     protected function createSubtypeTable(Schema $schema, string $supertypeTable, string $type, array $columns): void
     {
         $tableName = $this->getSubtypeTableName($supertypeTable, $type);

@@ -87,7 +87,6 @@ class Convertor
         if (!empty($configuration['entityAttributeId']) && !empty($record['_entity']) && empty($record['_entity']->hasAttributeValue($configuration['field']))) {
             $result[$configuration['column']] = $configuration['markForUnlinkedAttribute'];
         } elseif ($subtypeFieldDefs !== null && !$this->isRecordOfSubtype($record, $subtypeFieldDefs['subtype'])) {
-            // a record of another subtype has no such field
             $result[$configuration['column']] = $configuration['nullValue'];
         } else {
             $fieldConverter->convertToString($result, $record, $configuration);
@@ -168,22 +167,13 @@ class Convertor
         return $type;
     }
 
-    /**
-     * The defs of a field of the entity, of a virtual field a module describes for the export, or of a field of a
-     * subtype exported on its supertype under the name "<Subtype>_<field>".
-     */
     public function getFieldDefs(string $entityName, string $field): ?array
     {
-        // a virtual field is not a field of the entity, a module describes it for the export
         return $this->getMetadata()->get(['entityDefs', $entityName, 'fields', $field])
             ?? $this->getMetadata()->get(['scopes', $entityName, 'exportVirtualFields', $field])
             ?? $this->getSubtypeFieldDefs($entityName, $field);
     }
 
-    /**
-     * The defs of a field of a subtype exported on its supertype under the name "<Subtype>_<field>", null for any other
-     * field.
-     */
     public function getSubtypeFieldDefs(string $entityName, string $field): ?array
     {
         $key = "exportSubtypeFieldDefs_{$entityName}_{$field}";
@@ -194,10 +184,6 @@ class Convertor
         return $this->getMemoryStorage()->get($key) ?: null;
     }
 
-    /**
-     * Whether the record is of the subtype: the values of the fields of the subtype come in the meta of the records of
-     * the subtype only.
-     */
     protected function isRecordOfSubtype(array $record, string $subtype): bool
     {
         if (empty($record['_entity'])) {

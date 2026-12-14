@@ -164,7 +164,6 @@ class LinkMultipleType extends LinkType
 
     public function queryCallback(Container $container, QueryBuilder $qb, Mapper $mapper, array $configuration): void
     {
-        // skip for attribute
         if (!empty($configuration['entityAttributeId'])) {
             return;
         }
