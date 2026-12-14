@@ -29,7 +29,6 @@ class Http extends Simple
         /** @var ExportFeed $exportFeed */
         $exportFeed = $exportJob->get('exportFeed');
 
-        // the settings of the HTTP request are stored in the subtype record of the export feed
         $httpFeed = $exportFeed->getSubtype();
 
         if (!empty($exportJob->get('shouldResend')) && !empty($exportJob->get('file')) && !empty($exportJob->get('requestUrl'))) {
@@ -41,7 +40,6 @@ class Http extends Simple
             }
         } else {
             $attachment = parent::runExport($exportJob);
-            // save file to export job
             $exportJob->set('fileId', $attachment->get('id'));
             $this->getEntityManager()->saveEntity($exportJob);
 
@@ -56,18 +54,13 @@ class Http extends Simple
                 $templateData['entities'] = $entities;
             }
 
-            // prepare URL
             $url = $this->renderTemplateContents($httpUrl, $templateData);
 
             $exportJob->set('requestUrl', $url);
         }
 
-        // get file contents
         $contents = $this->getEntityManager()->getRepository('File')->getContents($attachment);
 
-        /**
-         * Prepare headers
-         */
         $headers = [];
         if (!empty($this->data['feed']['httpHeaders'])) {
             foreach ($this->data['feed']['httpHeaders'] as $v) {
@@ -99,7 +92,6 @@ class Http extends Simple
                 throw new BadRequest("Validation failed for validator {$exportHttpValidator->get('name')}. \n Result: $res \n Response Code: $httpCode \n Body: $output");
             }
         } else {
-            // Standard validation
             if ($httpCode < 200 || $httpCode >= 300) {
                 throw new BadRequest("Url: $url\nResponse Code: $httpCode\nBody: $output");
             }

@@ -31,11 +31,6 @@ class V2Dot0Dot0 extends Base
         $this->migrateExportFeed();
     }
 
-    /**
-     * The export feed types are subtypes of ExportFeed now. The settings of the file format and the entity, stored in
-     * the "data" field before, are columns of the export feed. The settings of the type are moved to the table of the
-     * subtype, the subtypes of the other modules are created by their migrations.
-     */
     protected function migrateExportFeed(): void
     {
         $formatColumns = [
@@ -99,9 +94,6 @@ class V2Dot0Dot0 extends Base
         }
     }
 
-    /**
-     * The settings of the file format were stored in the "feedFields" of the "data" field.
-     */
     protected function updateFormatColumns(array $record, array $formatColumns): void
     {
         $data = @json_decode((string)($record['data'] ?? ''), true);
@@ -132,10 +124,6 @@ class V2Dot0Dot0 extends Base
         }
     }
 
-    /**
-     * The settings of an export feed type: a setting was stored in a column of the export feed table or in the
-     * "feedFields" of the "data" field.
-     */
     protected function getFeedSettings(array $record, array $columns): array
     {
         $data = @json_decode((string)($record['data'] ?? ''), true);
@@ -149,10 +137,6 @@ class V2Dot0Dot0 extends Base
         return $settings;
     }
 
-    /**
-     * The action types of the module are subtypes of Action now: the settings of the type are moved from the columns
-     * of the action table and from its "data" field to the table of the subtype.
-     */
     protected function migrateAction(): void
     {
         $subtypes = [
@@ -195,9 +179,6 @@ class V2Dot0Dot0 extends Base
         }
     }
 
-    /**
-     * The settings of an action: a setting was stored in a column of the action table or in the "data" field.
-     */
     protected function getActionSettings(array $record, array $columns): array
     {
         $data = @json_decode((string)($record['data'] ?? ''), true);
@@ -211,10 +192,6 @@ class V2Dot0Dot0 extends Base
         return $settings;
     }
 
-    /**
-     * The table of a subtype: the id of the supertype record, which links the subtype record to it and removes it
-     * together with it, the columns of the subtype fields.
-     */
     protected function createSubtypeTable(Schema $schema, string $supertypeTable, string $type, array $columns): void
     {
         $tableName = $this->getSubtypeTableName($supertypeTable, $type);

@@ -32,9 +32,6 @@ use Export\Core\ExportTypes\AbstractExportType;
 
 class ExportFeed extends Base
 {
-    /**
-     * The settings of the file format, the export types read them from the feed data as well.
-     */
     public const FORMAT_FIELDS = [
         'entity',
         'csvFieldDelimiter',
@@ -258,11 +255,6 @@ class ExportFeed extends Base
         return true;
     }
 
-    /**
-     * Adds columns of virtual fields - values a module gives a record on request, described in
-     * scopes.<entity>.exportVirtualFields - and of fields of the subtypes, named "<Subtype>_<field>", the same way as
-     * columns of fields.
-     */
     public function addVirtualFields(string $entityName, string $id, array $fields): bool
     {
         if (!$this->getAcl()->check('ExportFeed', 'edit')) {
@@ -305,10 +297,6 @@ class ExportFeed extends Base
         return true;
     }
 
-    /**
-     * The defs of a field of a subtype exported on its supertype under the name "<Subtype>_<field>", null for any other
-     * field.
-     */
     protected function getSubtypeFieldDefs(string $entityName, string $field): ?array
     {
         return $this->getServiceFactory()->create('ExportConfiguratorItem')->getSubtypeFieldDefs($entityName, $field);
@@ -372,7 +360,6 @@ class ExportFeed extends Base
             );
         }
 
-        // null = include all variants; '' = main language only (no lingual variants)
         $contentLanguageCode = $allLanguages ? null : '';
 
         foreach ($this->prepareConfiguratorItemDataForAttributes($feed, $attributesIds, $contentLanguageCode) as $row) {
@@ -382,12 +369,6 @@ class ExportFeed extends Base
         return true;
     }
 
-    /**
-     * $headerOverride replaces the default per-header 'name' seeding (see buildAllHeadersData()) -
-     * used when expanding an existing 'allAttributes' item (getPreparedConfiguratorItems()), so each
-     * expanded attribute carries THAT item's own configured header choice (e.g. 'systemName') rather
-     * than always defaulting to 'name'.
-     */
     public function prepareConfiguratorItemDataForAttributes(Entity $feed, array $attributesIds, ?string $contentLanguageCode = null, ?array $headerOverride = null): array
     {
         $result = [];
@@ -406,9 +387,6 @@ class ExportFeed extends Base
             $attributesDefs = [];
             $this->getAttributeFieldConverter()->convert($feedEntity, $attribute, $attributesDefs);
             foreach ($attributesDefs as $field => $fieldDefs) {
-                // When content language is set, filter multilingual attribute field variants.
-                // code='' means main language: keep main fields, drop all variants.
-                // code='de_DE' means specific language: drop main fields, keep matching variant only.
                 if ($contentLanguageCode !== null) {
                     if (!empty($fieldDefs['isMultilang']) && $contentLanguageCode !== '') {
                         continue;
@@ -570,11 +548,6 @@ class ExportFeed extends Base
         }
     }
 
-    /**
-     * Resolves the ExportFeed whose numberOfHeaders governs $feed's headers - $feed itself when
-     * it already is the ExportFeed, or its parent feed when it's a Sheet (numberOfHeaders only
-     * exists on ExportFeed - see Resources/metadata/entityDefs/ExportFeed.json).
-     */
     protected function getNumberOfHeaders(Entity $feed, string $entityName): int
     {
         $exportFeed = $entityName === 'ExportFeed' ? $feed : $feed->get('exportFeed');
@@ -582,13 +555,6 @@ class ExportFeed extends Base
         return (int)($exportFeed->get('numberOfHeaders') ?? 0);
     }
 
-    /**
-     * Builds headerProperty1..headerPropertyN (and, when $headerTextValue is given, headerText1..
-     * headerTextN) so that addFields()/addAttributes()/addAllAttributes()/addFixed()/addScript()
-     * seed the SAME default across every configured header row, not just header 1 - matching what
-     * prepareColumnNameForIndex() would otherwise only fall back to at export/display time for the
-     * un-seeded rows.
-     */
     protected function buildAllHeadersData(int $numberOfHeaders, string $headerProperty, ?string $headerTextValue = null): array
     {
         $data = [];
@@ -636,9 +602,6 @@ class ExportFeed extends Base
         }
     }
 
-    /**
-     * The export type of the feed: the class set as className in app.exportTypes.<type>.
-     */
     public function getExportType(string $type, ?array $data = null): AbstractExportType
     {
         $className = $this->getMetadata()->get(['app', 'exportTypes', $type, 'className']);
@@ -680,9 +643,6 @@ class ExportFeed extends Base
             $row = [
                 'id'                        => $item->get('id'),
                 'columnType'                => $item->get('headerProperty1'),
-                // 'column' is the correlation key Convertor::convert()/AbstractExportType key every
-                // record's per-column value and the cache file by - the LAST configured header (not
-                // the first), since it's the one closest to the actual data.
                 'column'                    => end($columnNames) ?: '',
                 'headers'                   => $columnNames,
                 'template'                  => $feed->get('template'),
@@ -726,10 +686,6 @@ class ExportFeed extends Base
                 $row['field'] = $fieldName;
 
                 if (!empty($contentLanguageCode) && !empty($fieldName)) {
-                    // Redirect language-neutral multilingual field to its language-specific variant.
-                    // Language-pinned items (those already with a multilangLocale) are left untouched.
-                    // Items generated from allAttributes with selectedLanguageOnly=false already carry
-                    // the correct field name for each language variant and must not be redirected.
                     $fieldDefs = $this->getMetadata()->get("entityDefs.$entityName.fields.$fieldName")
                         ?? $eciService->getSubtypeFieldDefs($entityName, (string)$fieldName);
                     if (!empty($fieldDefs['isMultilang']) && !property_exists($item, 'skipLanguageRedirect')) {
@@ -740,8 +696,6 @@ class ExportFeed extends Base
                         $row['headers'] = $columnNames;
                     }
 
-                    // Redirect language-neutral multilingual fields inside exportBy to their
-                    // language-specific variants. exportBy fields live on the foreign entity.
                     $exportBy = $item->get('exportBy');
                     if (!empty($exportBy) && is_array($exportBy)) {
                         $foreignEntityName = $this->getMetadata()->get("entityDefs.$entityName.links.$fieldName.entity")
@@ -769,14 +723,12 @@ class ExportFeed extends Base
     public function prepareFeedData(ExportFeedEntity $feed, ?string $contentLanguageId = null, ?string $localeId = null): array
     {
         $result = $feed->toArray();
-        // a new export feed has no data yet, the export types read the settings from it
         $result['data'] = (object)($result['data'] ?? []);
         foreach ($this->getFeedSettings($feed) as $name => $value) {
             $result[$name]         = $value;
             $result['data']->$name = $value;
         }
 
-        // Runtime locale overrides the feed's saved locale for formatting and column labels.
         $effectiveLocaleId = $localeId ?? $feed->get('localeId');
         if ($effectiveLocaleId !== $feed->get('localeId')) {
             $localeEntity                = $this->getEntityManager()->getEntity('Locale', $effectiveLocaleId);
@@ -789,7 +741,6 @@ class ExportFeed extends Base
 
         $result['fileType'] = $feed->get('fileType');
 
-        // Runtime contentLanguageId overrides the saved one on the feed.
         $effectiveContentLanguageId = $contentLanguageId ?? $feed->get('contentLanguageId');
 
         $contentLanguageCode = null;
@@ -820,7 +771,6 @@ class ExportFeed extends Base
             $result['data']->configuration = json_decode(json_encode($this->prepareFeedDataConfiguration($feed, $contentLanguageCode, $contentLocaleId)));
         }
 
-        // the headers of the HTTP request of the feed
         $result['httpHeaders'] = [];
         if ($feed->get('type') === 'http') {
             foreach ($feed->get('exportHttpHeaders') ?? [] as $header) {
@@ -837,10 +787,6 @@ class ExportFeed extends Base
             ->getArgument('result');
     }
 
-    /**
-     * The settings of the feed that the export types read from the feed data: the settings of the file format and
-     * the settings of the type of the feed.
-     */
     protected function getFeedSettings(ExportFeedEntity $feed): array
     {
         $settings = [];
@@ -1004,7 +950,6 @@ class ExportFeed extends Base
         }
 
         foreach ($entityDefs as $field => $fieldDefs) {
-            // a field of a subtype is not a field of the entity, its defs are taken from the subtype
             if (empty($fieldDefs['type'])) {
                 $fieldDefs = $this->getSubtypeFieldDefs($scope, (string)$field);
                 if ($fieldDefs === null) {
@@ -1239,7 +1184,6 @@ class ExportFeed extends Base
             if ($item->get('name') === 'id') {
                 continue;
             }
-            // a virtual field is not a field of the entity, a module describes it for the export
             $fieldDefs = $this->getMetadata()->get("entityDefs.$entityName.fields.{$item->get('name')}")
                 ?? $this->getMetadata()->get(['scopes', $entityName, 'exportVirtualFields', $item->get('name')])
                 ?? $this->getSubtypeFieldDefs($entityName, (string)$item->get('name'));
@@ -1367,11 +1311,8 @@ class ExportFeed extends Base
                     continue;
                 }
 
-                // When selectedLanguageOnly is false, expand all language variants regardless of contentLanguageCode.
                 $effectiveCode = $item->get('selectedLanguageOnly') ? $contentLanguageCode : null;
 
-                // Propagate THIS allAttributes item's own header configuration (e.g. headerProperty1
-                // = 'systemName') onto every attribute it expands into, instead of defaulting to 'name'.
                 $headerOverride = [];
                 for ($k = 1; $k <= $numberOfHeaders; $k++) {
                     $headerOverride["headerProperty$k"] = $item->get("headerProperty$k") ?? 'name';

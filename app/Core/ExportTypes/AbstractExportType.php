@@ -41,9 +41,7 @@ abstract class AbstractExportType
 {
     public const TMP_DIR = 'data' . DIRECTORY_SEPARATOR . '.tmp-export';
 
-    // Budget for enrichment chunks (base query uses select:['id'], so only attribute columns count).
     protected const MAX_ATTRIBUTE_SELECTS = 500;
-    // Lower budget for the inline case (attributes added to the main entity query which already has entity columns).
     protected const MAX_ATTRIBUTE_SELECTS_INLINE = 200;
 
     public const PRIORITIES = [
@@ -266,18 +264,6 @@ abstract class AbstractExportType
         return array_keys($ids);
     }
 
-    /**
-     * Loads attribute values onto a collection in chunks to avoid generating too many SQL JOINs.
-     *
-     * For each chunk a second findEntities is issued with:
-     *   - WHERE id IN (page entity ids) — no original filters
-     *   - select: ['id']               — suppress re-fetching base columns
-     *   - attributesIds: chunk          — only this batch of attribute JOINs
-     *
-     * Chunks are sized by total JOIN cost, not a fixed count. Each attribute
-     * contributes at least 1 JOIN (attribute_value table) plus additional JOINs
-     * depending on type, measureId, prefixEnabled, and isMultilang.
-     */
     protected function enrichCollectionWithAttributes(EntityCollection $collection, array $attributeIds, array $attributesData = []): void
     {
         if (empty($attributeIds) || count($collection) === 0) {
@@ -331,10 +317,8 @@ abstract class AbstractExportType
                     $baseEntity->entityDefs['fields'][$key] = $defs;
                 }
 
-                // each attribute belongs to one chunk, so keys never collide — += avoids allocating a merged copy
                 $baseEntity->set('attributesDefs', ($baseEntity->get('attributesDefs') ?? []) + ($chunkEntity->get('attributesDefs') ?? []));
 
-                // free large arrays on the chunk entity immediately; the collection still holds the shell
                 $chunkEntity->fields = [];
                 $chunkEntity->entityDefs['fields'] = [];
             }
@@ -435,7 +419,6 @@ abstract class AbstractExportType
 
         $list = [];
         foreach ($result['collection'] as $entity) {
-            // the values of the fields of the subtypes come in the meta, named "<Subtype>_<attribute>"
             $list[] = array_merge($entity->toArray(), $entity->get('_meta')['subtypeFields'] ?? [], ['_entity' => $entity]);
         }
 
@@ -570,14 +553,6 @@ abstract class AbstractExportType
         ];
     }
 
-    /**
-     * Function split major job to separate jobs. When separate jobs will be finished major jobs create major cache file from the chunks cache files. That was developed for increase export speed.
-     *
-     * @param int $total
-     * @return array
-     * @throws BadRequest
-     * @throws Error
-     */
     protected function createCacheFileByChunks(int $total): array
     {
         $limit       = $this->data['limit'];
@@ -953,11 +928,6 @@ abstract class AbstractExportType
         return $this->getEntityService()->findEntities($params)['collection'];
     }
 
-    /**
-     * A virtual field of the entity - described by a module in scopes.<entity>.exportVirtualFields - gets its value
-     * only when the select asks for it, by the parameters given in its requestData. The values the fields of the
-     * configuration give for the same parameter are collected into a list.
-     */
     protected function putVirtualFieldsRequestData(array &$params): void
     {
         $this->putSubtypeFieldsRequestData($params);
@@ -976,10 +946,6 @@ abstract class AbstractExportType
         }
     }
 
-    /**
-     * The fields of the subtypes, named "<Subtype>_<field>", are selected only when the select asks for them. Their
-     * values come in the meta of the records of these subtypes.
-     */
     protected function putSubtypeFieldsRequestData(array &$params): void
     {
         $entityName = (string)($this->data['feed']['entity'] ?? '');

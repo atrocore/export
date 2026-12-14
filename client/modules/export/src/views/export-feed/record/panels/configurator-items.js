@@ -95,7 +95,6 @@ Espo.define('export:views/export-feed/record/panels/configurator-items', 'views/
                         this.getLanguage().data[model.get('entity')].fields[model.get('name')] = model.get('fieldDefs').label;
                     }
 
-                    // the views of the item take a field of a subtype, named "<Subtype>_<field>", as a field of the entity
                     const fieldDefs = model.get('fieldDefs');
                     if (fieldDefs && fieldDefs.subtype && fieldDefs.name === model.get('name')) {
                         this.getMetadata().data.entityDefs[model.get('entity')].fields[model.get('name')] = fieldDefs;
@@ -157,10 +156,6 @@ Espo.define('export:views/export-feed/record/panels/configurator-items', 'views/
             return !(this.model.get('hasMultipleSheets')) && ['csv', 'xlsx'].includes(this.model.get('fileType'));
         },
 
-        /**
-         * The items adding columns of virtual fields, as modules describe them for an entity in
-         * clientDefs.<entity>.exportConfiguratorItemsActions. Only the items of the entity of the feed are shown.
-         */
         getVirtualFieldsActionList() {
             const result = [];
             const clientDefs = this.getMetadata().get('clientDefs') || {};
@@ -206,9 +201,6 @@ Espo.define('export:views/export-feed/record/panels/configurator-items', 'views/
             }
         },
 
-        /**
-         * The items belong to the export feed or to the sheet. An export feed is shown via its subtype record.
-         */
         getOwnerName() {
             return this.getMetadata().get(['scopes', this.model.name, 'supertypeId']) || this.model.name;
         },
@@ -366,9 +358,6 @@ Espo.define('export:views/export-feed/record/panels/configurator-items', 'views/
             }, this.onVirtualFieldsDialogCreated.bind(this));
         },
 
-        /**
-         * The fields of the subtypes are added the same way as the virtual fields, each named "<Subtype>_<field>".
-         */
         actionAddSubtypeFields() {
             const entity = this.model.get('entity');
             if (!this.getMetadata().get(`scopes.${entity}.hasSubtypeFields`)) {
@@ -387,7 +376,6 @@ Espo.define('export:views/export-feed/record/panels/configurator-items', 'views/
             dialog.render();
             this.notify(false);
             dialog.once('add', this.addVirtualFields, this);
-            // the dialog stays a child of the panel until cleared, so it would be shown again on each render of the panel
             dialog.once('add close', this.clearDialog, this);
         },
 
@@ -395,9 +383,6 @@ Espo.define('export:views/export-feed/record/panels/configurator-items', 'views/
             this.clearView('dialog');
         },
 
-        /**
-         * The dialog gives the items selected, each named after a virtual field.
-         */
         addVirtualFields(items) {
             const fields = [];
             for (const item of items) {

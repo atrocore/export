@@ -24,7 +24,6 @@ class ExportFeedTypeHttpLayout extends AbstractLayoutListener
     {
         $result = $event->getArgument('result');
 
-        // the response can be processed by an import feed when the Import module is installed
         if ($this->getMetadata()->get(['entityDefs', 'ExportFeedTypeHttp', 'fields', 'processResponse'])) {
             $result[0]['rows'][] = [['name' => 'processResponse'], ['name' => 'processResponseFormatter']];
         }

@@ -30,13 +30,6 @@ class ExportConfiguratorItem extends Base
         return $entity;
     }
 
-    /**
-     * headerText1/headerProperty1, fileNameTemplate, exportStaticListLabel, ... are notStorable/
-     * dataField fields (see Export\Entities\ExportConfiguratorItem) - re-set() every value already
-     * packed into the `data` json column so it lands in valuesContainer, otherwise Entity::has()
-     * returns false for it and Entity::toArray() silently drops it from output (see
-     * Atro\Repositories\Connection for the same pattern).
-     */
     public function setDataFields(Entity $entity): void
     {
         foreach ($entity->getDataFields() as $name => $value) {
@@ -51,7 +44,6 @@ class ExportConfiguratorItem extends Base
             return;
         }
 
-        // sortFieldRelation is only used for linkMultiple fields; for any other field it is never put into SQL, so skip
         if ($this->getMetadata()->get(['entityDefs', $entity->get('entity'), 'fields', $entity->get('name'), 'type']) !== 'linkMultiple') {
             return;
         }

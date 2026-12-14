@@ -224,14 +224,6 @@ class ExportFeed extends Base
         $this->fillMissingHeaderProperties($entity);
     }
 
-    /**
-     * Raising Number of Headers exposes new, required headerProperty{k} fields on every existing
-     * configurator item. Left null, they'd block saving that item even though nothing about it
-     * actually changed, so default them here the same way column-name resolution already does:
-     * 'custom' for Fixed value/script items (no field/attribute to name a header after), 'name'
-     * otherwise. A 'custom' default also fills the matching headerText{k}, since that's the actual
-     * header content and would otherwise stay blank.
-     */
     protected function fillMissingHeaderProperties(Entity $entity): void
     {
         if (!$entity->isAttributeChanged('numberOfHeaders')) {
@@ -284,7 +276,6 @@ class ExportFeed extends Base
                 try {
                     $this->getEntityManager()->saveEntity($item);
                 } catch (\Throwable) {
-                    // one item's failure shouldn't stop the rest of the feed's items from being filled in
                 }
             }
         }
