@@ -378,7 +378,8 @@ Espo.define('export:views/export-feed/record/panels/configurator-items', 'views/
             this.notify('Loading...');
             this.createView('dialog', 'views/modals/select-subtype-field', {
                 entityName: entity,
-                multiple: true
+                multiple: true,
+                boolFilterList: ['exportable']
             }, this.onVirtualFieldsDialogCreated.bind(this));
         },
 
