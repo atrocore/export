@@ -26,7 +26,7 @@ Espo.define('export:views/export-configurator-item/modals/edit', ['views/modals/
                     hidden: true,
                     html: this.getFilterButtonHtml(),
                     onClick: () => {
-                        SearchFilterOpener.prototype.open.call(this, this.getFilterScope(), this.model.get('searchFilter')?.where,  ({where, whereData}) => {
+                        SearchFilterOpener.prototype.open.call(this, this.getFilterScope(), this.model.get('searchFilter')?.whereData, ({where, whereData}) => {
                             this.model.set('searchFilter',  _.extend({}, this.model.get('searchFilter'), {
                                 where,
                                 whereData,
