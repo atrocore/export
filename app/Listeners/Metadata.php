@@ -15,6 +15,7 @@ namespace Export\Listeners;
 
 use Atro\Core\EventManager\Event;
 use Atro\Listeners\AbstractMetadataListener;
+use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 use Export\Repositories\ExportFeed;
 
@@ -184,26 +185,19 @@ class Metadata extends AbstractMetadataListener
 
      protected function computeMaxNumberOfHeaders(): int
     {
-        $cached = $this->getDataManager()->getCacheData(ExportFeed::MAX_NUMBER_OF_HEADERS_CACHE_KEY);
-        if (is_int($cached) && $cached >= 1) {
-            return $cached;
-        }
+        return $this->remember(ExportFeed::MAX_NUMBER_OF_HEADERS_CACHE_KEY, function (Connection $dbal) {
+            try {
+                $max = (int)$dbal->createQueryBuilder()
+                    ->select('MAX(number_of_headers)')
+                    ->from('export_feed')
+                    ->where('deleted = :false')
+                    ->setParameter('false', false, ParameterType::BOOLEAN)
+                    ->fetchOne();
+            } catch (\Throwable $e) {
+                $max = 1;
+            }
 
-        try {
-            $max = (int)$this->getDbal()->createQueryBuilder()
-                ->select('MAX(number_of_headers)')
-                ->from('export_feed')
-                ->where('deleted = :false')
-                ->setParameter('false', false, ParameterType::BOOLEAN)
-                ->fetchOne();
-        } catch (\Throwable $e) {
-            $max = 1;
-        }
-
-        $max = max(1, $max);
-
-        $this->getDataManager()->setCacheData(ExportFeed::MAX_NUMBER_OF_HEADERS_CACHE_KEY, $max);
-
-        return $max;
+            return max(1, $max);
+        });
     }
 }
