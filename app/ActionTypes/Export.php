@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Export\ActionTypes;
 
+use Atro\Core\ActionManager;
 use Atro\Core\ActionTypes\AbstractAction;
 use Atro\Core\EventManager\Event;
 use Atro\Core\Utils\Note as NoteUtil;
@@ -120,7 +121,7 @@ class Export extends AbstractAction
             return ActionResultDTO::skipped('The export feed is not active.');
         }
 
-        $payload['executeNow'] = empty($action->get('inBackground'));
+        $payload['executeNow'] = empty($action->get('inBackground')) && ($input->trigger ?? null) !== ActionManager::TRIGGER_SCHEDULED_JOB;
         if (property_exists($input, 'actionSetLinkerId')) {
             $payload['actionSetLinkerId'] = $input->actionSetLinkerId;
 
