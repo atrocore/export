@@ -299,7 +299,7 @@ class ExportFeed extends Base
     {
         parent::afterRemove($entity, $options);
 
-        $currentMax = (int)($this->container->get('dataManager')->getCacheData(self::MAX_NUMBER_OF_HEADERS_CACHE_KEY) ?? 1);
+        $currentMax = $this->getCachedMaxNumberOfHeaders();
         if ((int)($entity->get('numberOfHeaders') ?? 0) < $currentMax) {
             return;
         }
@@ -324,16 +324,23 @@ class ExportFeed extends Base
             return;
         }
 
-        $currentMax = (int)($this->container->get('dataManager')->getCacheData(self::MAX_NUMBER_OF_HEADERS_CACHE_KEY) ?? 1);
+        $currentMax = $this->getCachedMaxNumberOfHeaders();
 
         if ($numberOfHeaders > $currentMax) {
             $this->container->get('dataManager')->clearCache();
         }
     }
 
+    protected function getCachedMaxNumberOfHeaders(): int
+    {
+        return (int)($this->container->get('dataManager')->getCacheData(self::MAX_NUMBER_OF_HEADERS_CACHE_KEY)['max'] ?? 1);
+    }
+
     protected function afterRestore($entity)
     {
         parent::afterRestore($entity);
+
+        $this->clearMaxNumberOfHeadersCacheIfNeeded($entity);
 
         try {
             $this
