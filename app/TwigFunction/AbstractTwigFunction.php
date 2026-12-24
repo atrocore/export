@@ -15,6 +15,7 @@ namespace Export\TwigFunction;
 
 use Atro\ConnectionType\ConnectionHttp;
 use Atro\ConnectionType\ConnectionInterface;
+use Atro\ConnectionType\HttpConnectionInterface;
 use Atro\Core\Exceptions\Error;
 
 abstract class AbstractTwigFunction extends \Atro\Core\Twig\AbstractTwigFunction
@@ -38,7 +39,7 @@ abstract class AbstractTwigFunction extends \Atro\Core\Twig\AbstractTwigFunction
         return $headers;
     }
 
-    protected function createConnection(?string $connectionId = null): ConnectionInterface
+    protected function createConnection(?string $connectionId = null): ConnectionInterface|HttpConnectionInterface
     {
         if (empty($connectionId)) {
             if (($this->getFeedData()['type'] ?? null) === 'http') {
