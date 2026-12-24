@@ -11,55 +11,45 @@
 
 declare(strict_types=1);
 
-namespace Export\Listeners;
+namespace Export\MetadataPasses;
 
-use Atro\Core\EventManager\Event;
-use Atro\Listeners\AbstractMetadataListener;
-use Doctrine\DBAL\ParameterType;
-use Export\Repositories\ExportFeed;
+use Atro\Core\Metadata\CompilationContext;
+use Atro\Core\Metadata\Interfaces\MetadataPassInterface;
+use Atro\MetadataSources\DynamicActions;
+use Export\MetadataSources\MaxNumberOfHeaders;
 
-class Metadata extends AbstractMetadataListener
+final class AddExportHeaderAndResponseFields implements MetadataPassInterface
 {
-    public function loadData(Event $event): void
+    private CompilationContext $context;
+
+    public static function getLoadOrder(): int
     {
-        $data = $event->getArgument('data');
-
-        foreach ($data['app']['exportTypes'] ?? [] as $type => $typeData) {
-            if (!empty($typeData['fileTypeRequired'])) {
-                $data['entityDefs']['ExportFeed']['fields']['fileType']['conditionalProperties']['required']['conditionGroup'][0]['type'] = 'in';
-                $data['entityDefs']['ExportFeed']['fields']['fileType']['conditionalProperties']['required']['conditionGroup'][0]['attribute'] = 'type';
-                $data['entityDefs']['ExportFeed']['fields']['fileType']['conditionalProperties']['required']['conditionGroup'][0]['value'][] = $type;
-            }
-        }
-
-        $this->prepareSubtypeClientDefs($data);
-
-        $event->setArgument('data', $data);
+        return 5139;
     }
 
-    public function modify(Event $event): void
+    public function process(array &$metadata, CompilationContext $context): void
     {
-        $data = $event->getArgument('data');
+        $this->context = $context;
 
-        if (isset($data['entityDefs']['Attribute'])) {
-            $data['entityDefs']['ExportConfiguratorItem']['fields']['entityAttribute'] = [
+        if (isset($metadata['entityDefs']['Attribute'])) {
+            $metadata['entityDefs']['ExportConfiguratorItem']['fields']['entityAttribute'] = [
                 'type' => 'link'
             ];
-            $data['entityDefs']['ExportConfiguratorItem']['links']['entityAttribute'] = [
+            $metadata['entityDefs']['ExportConfiguratorItem']['links']['entityAttribute'] = [
                 'type'   => 'belongsTo',
                 'entity' => 'Attribute'
             ];
         }
 
-        if (!empty($data['entityDefs']['ImportFeed'])) {
-            $data['entityDefs']['ExportFeedTypeHttp']['fields']['processResponse'] = [
+        if (!empty($metadata['entityDefs']['ImportFeed'])) {
+            $metadata['entityDefs']['ExportFeedTypeHttp']['fields']['processResponse'] = [
                 'type' => 'link',
             ];
-            $data['entityDefs']['ExportFeedTypeHttp']['links']['processResponse'] = [
+            $metadata['entityDefs']['ExportFeedTypeHttp']['links']['processResponse'] = [
                 'type'   => 'belongsTo',
                 'entity' => 'ImportFeed',
             ];
-            $data['entityDefs']['ExportFeedTypeHttp']['fields']['processResponseFormatter'] = [
+            $metadata['entityDefs']['ExportFeedTypeHttp']['fields']['processResponseFormatter'] = [
                 'type'                  => 'text',
                 'view'                  => 'views/fields/script',
                 'conditionalProperties' => [
@@ -75,7 +65,7 @@ class Metadata extends AbstractMetadataListener
             ];
         }
 
-        foreach ($this->getMemoryStorage()->get('dynamic_action') ?? [] as $action) {
+        foreach ($this->getDynamicActions() as $action) {
             if ($action['type'] === 'export' && !empty($action['source_entity']) && !empty($action['usage'])) {
                 $params = [
                     'acl' => [
@@ -86,41 +76,19 @@ class Metadata extends AbstractMetadataListener
 
                 $defsKey = "dynamic" . ucfirst($action['usage']) . "Actions";
 
-                foreach ($data['clientDefs'][$action['source_entity']][$defsKey] ?? [] as $key => $recordAction) {
+                foreach ($metadata['clientDefs'][$action['source_entity']][$defsKey] ?? [] as $key => $recordAction) {
                     if ($recordAction['id'] === $action['id']) {
-                        $data['clientDefs'][$action['source_entity']][$defsKey][$key] = array_merge($recordAction, $params);
+                        $metadata['clientDefs'][$action['source_entity']][$defsKey][$key] = array_merge($recordAction, $params);
                         break;
                     }
                 }
             }
         }
 
-        $this->prepareHeaderFields($data);
-
-        $event->setArgument('data', $data);
+        $this->prepareHeaderFields($metadata);
     }
 
-    protected function prepareSubtypeClientDefs(array &$data): void
-    {
-        $clientDefs = $data['clientDefs']['ExportFeed'] ?? [];
-
-        foreach ($data['scopes'] ?? [] as $scope => $scopeDefs) {
-            if (($scopeDefs['type'] ?? null) !== 'Subtype' || ($scopeDefs['supertypeId'] ?? null) !== 'ExportFeed') {
-                continue;
-            }
-
-            foreach (['iconClass', 'confirm', 'bottomPanels'] as $key) {
-                if (isset($clientDefs[$key])) {
-                    $data['clientDefs'][$scope][$key] ??= $clientDefs[$key];
-                }
-            }
-
-            $data['clientDefs'][$scope]['views']['detail'] ??= $clientDefs['views']['detail'];
-            $data['clientDefs'][$scope]['recordViews']['detail'] ??= $clientDefs['recordViews']['detail'];
-        }
-    }
-
-    protected function prepareHeaderFields(array &$data): void
+    private function prepareHeaderFields(array &$data): void
     {
         $max = $this->computeMaxNumberOfHeaders();
 
@@ -168,7 +136,7 @@ class Metadata extends AbstractMetadataListener
         }
     }
 
-     protected function computeHeaderPropertyOptions(array $data): array
+    private function computeHeaderPropertyOptions(array $data): array
     {
         $options = ['id','custom', 'name', 'code', 'tooltipText'];
 
@@ -182,28 +150,17 @@ class Metadata extends AbstractMetadataListener
         return array_values(array_unique($options));
     }
 
-     protected function computeMaxNumberOfHeaders(): int
+    private function getDynamicActions(): array
     {
-        $cached = $this->getDataManager()->getCacheData(ExportFeed::MAX_NUMBER_OF_HEADERS_CACHE_KEY);
-        if (is_int($cached) && $cached >= 1) {
-            return $cached;
+        if (!$this->context->getConfig('isInstalled', false)) {
+            return [];
         }
 
-        try {
-            $max = (int)$this->getDbal()->createQueryBuilder()
-                ->select('MAX(number_of_headers)')
-                ->from('export_feed')
-                ->where('deleted = :false')
-                ->setParameter('false', false, ParameterType::BOOLEAN)
-                ->fetchOne();
-        } catch (\Throwable $e) {
-            $max = 1;
-        }
+        return $this->context->getSource(DynamicActions::class);
+    }
 
-        $max = max(1, $max);
-
-        $this->getDataManager()->setCacheData(ExportFeed::MAX_NUMBER_OF_HEADERS_CACHE_KEY, $max);
-
-        return $max;
+    private function computeMaxNumberOfHeaders(): int
+    {
+        return $this->context->getSource(MaxNumberOfHeaders::class)['max'];
     }
 }
