@@ -49,7 +49,7 @@ class ExportFeed extends Base
 
     protected static array $languages = [];
 
-    public function runExport(string $feedId, string $payload = null, ?string $priority = null): bool
+    public function runExport(string $feedId, ?string $payload = null, ?string $priority = null): bool
     {
         $exportFeed = $this->getEntity($feedId);
         if (empty($exportFeed)) {

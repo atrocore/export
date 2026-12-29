@@ -425,7 +425,7 @@ abstract class AbstractExportType
         return $list;
     }
 
-    public function getCollection(int $offset = null): ?EntityCollection
+    public function getCollection(?int $offset = null): ?EntityCollection
     {
         if (!$this->getAcl()->check($this->data['feed']['entity'], 'read')) {
             return null;

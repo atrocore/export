@@ -138,7 +138,7 @@ class ExportJobCreator extends AbstractJob implements JobInterface
         return $exportJob->get('id');
     }
 
-    protected function getCollectionIds(array $data, int $offset = null, int $limit = 2000): ?array
+    protected function getCollectionIds(array $data, ?int $offset = null, int $limit = 2000): ?array
     {
         $data = json_decode(json_encode($data), true);
         $params = [

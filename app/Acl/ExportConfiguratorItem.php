@@ -19,7 +19,7 @@ use Espo\ORM\Entity;
 
 class ExportConfiguratorItem extends Base
 {
-    public function checkScope(User $user, $data, $action = null, Entity $entity = null, $entityAccessData = array())
+    public function checkScope(User $user, $data, $action = null, ?Entity $entity = null, $entityAccessData = array())
     {
         return $this->getAclManager()->checkScope($user, 'ExportFeed', $action) || $this->getAclManager()->checkScope($user, 'Sheet', $action);
     }
