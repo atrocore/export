@@ -51,6 +51,7 @@ Espo.define('export:views/export-feed/fields/origin-template-name', 'views/field
                     this.loadOriginalTemplate(this.model.get(this.name));
                 });
 
+                this.prepareEnumOptions();
                 this.loadOriginalTemplate(this.model.get(this.name));
             });
         },
