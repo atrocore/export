@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace Export\TwigFilter;
 
+use Atro\Core\AttributeFieldConverter;
+use Atro\Core\ORM\Repositories\RDB;
 use Espo\ORM\Entity;
 
 class PrepareEntity extends AbstractTwigFilter
@@ -23,10 +25,23 @@ class PrepareEntity extends AbstractTwigFilter
             return null;
         }
 
+        $this->calculateScriptFields($value);
+
        $this->container->get('serviceFactory')
             ->create($value->getEntityType())
             ->prepareEntityForOutput($value);
 
         return $value;
+    }
+
+    protected function calculateScriptFields(Entity $entity): void
+    {
+        $repository = $this->container->get('entityManager')->getRepository($entity->getEntityType());
+        if (!$repository instanceof RDB) {
+            return;
+        }
+
+        $this->container->get(AttributeFieldConverter::class)->putAttributesToEntity($entity);
+        $repository->calculateScriptFields($entity, !$entity->isNew());
     }
 }
